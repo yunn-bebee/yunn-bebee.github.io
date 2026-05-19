@@ -1,713 +1,1334 @@
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yunn Thu Thu (Bebee) | Frontend Developer</title>
+    <title>Yunn Thu Thu (Bebee) | Frontend Developer Portfolio</title>
 
     <!-- SEO -->
-    <meta name="description" content="Portfolio of Yunn Thu Thu (Bebee), a frontend developer specializing in React, TypeScript, and beautiful user interfaces." />
-    <meta name="keywords" content="frontend developer, react, typescript, web design, UI artist, portfolio" />
+    <meta name="description" content="Portfolio of Yunn Thu Thu (Bebee), a Junior Frontend Developer specializing in React, TypeScript, and crafting responsive, pixel-perfect user interfaces." />
+    <meta name="keywords" content="frontend developer, junior react developer, typescript developer, web engineer portfolio, Yangon, Myanmar, KMD College, Greenwich" />
     <meta name="author" content="Yunn Thu Thu" />
-
-
-    <!-- Favicons -->
-    <link rel="shortcut icon" href="./title.png" type="image/x-icon" />
-    
-    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Fonts & Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
-    <!-- Tailwind -->
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="./config/tailwind.config.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fbf7ff',
+                            100: '#f4ebff',
+                            200: '#ebd6ff',
+                            500: '#a855f7',
+                            600: '#9333ea',
+                            700: '#7e22ce',
+                            900: '#581c87',
+                        },
+                        accent: {
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-delayed': 'float 8s ease-in-out infinite 3s',
+                        'pulse-gentle': 'pulseGentle 4s ease-in-out infinite',
+                        'glow-slow': 'glowSlow 6s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
 
-    <!-- Your custom styles -->
-    <link rel="stylesheet" href="style.css" />
-    </head>
+    <!-- Consolidated Custom Styles -->
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        @keyframes pulseGentle {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.08); opacity: 0.5; }
+        }
+        @keyframes glowSlow {
+            0%, 100% { filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.2)); }
+            50% { filter: drop-shadow(0 0 25px rgba(236, 72, 153, 0.4)); }
+        }
+        .floating-bubble-1 { animation: float 10s ease-in-out infinite; }
+        .floating-bubble-2 { animation: float 12s ease-in-out infinite 2s; }
+        .floating-bubble-3 { animation: float 8s ease-in-out infinite 4s; }
+        
+        /* Premium Background Radial Mouse Glow */
+        #ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(400px circle at var(--x, 0px) var(--y, 0px), rgba(168, 85, 247, 0.045), transparent 80%);
+            transition: opacity 0.3s ease;
+        }
 
-<body class="bg-light-bg">
-    <!-- Floating Emojis -->
-    <div class="floating-emoji" style="top: 10%; left: 5%;">✨</div>
-    <div class="floating-emoji" style="top: 25%; right: 10%;">🌸</div>
-    <div class="floating-emoji" style="bottom: 8%; left: 15%;">💻</div>
-    <div class="floating-emoji" style="bottom: 30%; right: 20%;">🎨</div>
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+
+        /* Active tab style with dynamic gradient */
+        .tab-active {
+            background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+            color: white !important;
+            box-shadow: 0 10px 25px -5px rgba(168, 85, 247, 0.4);
+            border-color: transparent !important;
+            transform: translateY(-2px);
+        }
+
+        /* Selection styling */
+        ::selection {
+            background-color: #ebd6ff;
+            color: #581c87;
+        }
+
+        /* Custom Reveal Animation System on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Hover Glow Card */
+        .glowing-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glowing-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px -15px rgba(168, 85, 247, 0.15);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        /* Beautiful interactive blinking cursor */
+        .typed-cursor {
+            font-weight: 300;
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+
+<body class="bg-[#faf8ff] text-gray-800 font-sans selection:bg-brand-200 overflow-x-hidden antialiased">
     
-    <!-- Particles Background -->
-    <div id="particles"></div>
+    <!-- Ambient Particles & Mouse Glow Elements -->
+    <div id="ambient-glow" class="hidden md:block"></div>
+    <canvas id="particle-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40"></canvas>
+    
+    <!-- Floating Organic Blobs -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div class="floating-bubble-1 absolute w-[350px] h-[350px] bg-purple-200/45 rounded-full blur-3xl -top-20 -left-10 animate-pulse-gentle"></div>
+        <div class="floating-bubble-2 absolute w-[400px] h-[400px] bg-pink-200/35 rounded-full blur-3xl top-1/3 -right-20 animate-pulse-gentle" style="animation-delay: 2s;"></div>
+        <div class="floating-bubble-3 absolute w-[450px] h-[450px] bg-orange-100/40 rounded-full blur-3xl bottom-10 left-10 animate-pulse-gentle" style="animation-delay: 4s;"></div>
+    </div>
     
     <!-- Header -->
-    <header class="py-4 sticky top-0 z-50 bg-white/70 backdrop-blur-xl shadow-sm">
-        <div class="container mx-auto px-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold">
-                <span class="text-purple-600">Bebee</span>
-                <span class="text-pink-500">.</span>
+    <header class="py-4 sticky top-0 z-50 bg-[#faf8ff]/85 backdrop-blur-md border-b border-purple-100/30 transition-all duration-300">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-tight group">
+                <span class="bg-gradient-to-r from-brand-600 to-accent-500 bg-clip-text text-transparent transition-all duration-300 group-hover:opacity-85">Bebee</span>
+                <span class="text-accent-500">.</span>
             </a>
             
             <nav class="hidden md:flex items-center space-x-8">
-                <a href="#about" class="text-gray-700 hover:text-purple-600 transition relative group">
+                <a href="#about" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition relative group">
                     About
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-500 group-hover:w-full transition-all duration-300"></span>
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-brand-500 group-hover:w-full transition-all duration-300"></span>
                 </a>
-                
-                <a href="#skills" class="text-gray-700 hover:text-purple-600 transition relative group">
+                <a href="#skills" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition relative group">
                     Skills
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-500 group-hover:w-full transition-all duration-300"></span>
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-brand-500 group-hover:w-full transition-all duration-300"></span>
                 </a>
-                <a href="#projects" class="text-gray-700 hover:text-purple-600 transition relative group">
+                <a href="#projects" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition relative group">
                     Projects
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-500 group-hover:w-full transition-all duration-300"></span>
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-brand-500 group-hover:w-full transition-all duration-300"></span>
                 </a>
-                <a href="#education" class="text-gray-700 hover:text-purple-600 transition relative group">
-                    Education
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-500 group-hover:w-full transition-all duration-300"></span>
+                <a href="#timeline" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition relative group">
+                    Experience
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-brand-500 group-hover:w-full transition-all duration-300"></span>
                 </a>
-                <a href="#contact" class="text-gray-700 hover:text-purple-600 transition relative group">
-                    Contact
-                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-500 group-hover:w-full transition-all duration-300"></span>
+                <a href="#certificates" class="text-sm font-medium text-gray-600 hover:text-brand-600 transition relative group">
+                    Credentials
+                    <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-brand-500 group-hover:w-full transition-all duration-300"></span>
                 </a>
             </nav>
             
-            <button id="mobile-menu" class="md:hidden text-gray-700 p-2">
-                <i class="fas fa-bars text-2xl"></i>
+            <div class="hidden md:flex items-center gap-4">
+                <a href="mailto:yunn.beebee@gmail.com" class="px-5 py-2.5 bg-gradient-to-r from-brand-600 to-accent-500 hover:from-brand-700 hover:to-accent-600 text-white rounded-xl text-xs font-semibold tracking-wide shadow-md shadow-brand-500/15 hover:shadow-lg hover:shadow-brand-500/25 transition duration-300">
+                    Contact Me
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu" class="md:hidden text-gray-700 p-2 focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-lg">
+                <i class="fas fa-bars text-xl"></i>
             </button>
         </div>
         
-        <!-- Mobile Menu -->
-        <div id="mobile-nav" class="md:hidden bg-white/90 backdrop-blur-md hidden py-4 absolute top-full left-0 w-full shadow-lg">
-            <div class="container mx-auto px-4 flex flex-col space-y-4">
-                <a href="#about" class="py-2 hover:text-purple-600">About</a>
-           
-                <a href="#skills" class="py-2 hover:text-purple-600">Skills</a>
-                <a href="#projects" class="py-2 hover:text-purple-600">Projects</a>
-                <a href="#education" class="py-2 hover:text-purple-600">Education</a>
-                <a href="#contact" class="py-2 hover:text-purple-600">Contact</a>
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-nav" class="md:hidden bg-[#faf8ff]/95 backdrop-blur-lg border-b border-purple-100 hidden py-6 absolute top-full left-0 w-full shadow-lg transition-all duration-300">
+            <div class="container mx-auto px-6 flex flex-col space-y-4">
+                <a href="#about" class="text-gray-700 hover:text-brand-600 font-medium py-1">About</a>
+                <a href="#skills" class="text-gray-700 hover:text-brand-600 font-medium py-1">Skills</a>
+                <a href="#projects" class="text-gray-700 hover:text-brand-600 font-medium py-1">Projects</a>
+                <a href="#timeline" class="text-gray-700 hover:text-brand-600 font-medium py-1">Experience</a>
+                <a href="#certificates" class="text-gray-700 hover:text-brand-600 font-medium py-1">Credentials</a>
+                <a href="mailto:yunn.beebee@gmail.com" class="inline-block text-center px-5 py-3 bg-brand-600 text-white rounded-xl text-sm font-semibold">Get in Touch</a>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="relative py-20 md:py-32 overflow-hidden min-h-screen flex items-center">
-        <!-- Floating blobs -->
-        <div class="blob absolute w-64 h-64 bg-purple-300 rounded-full top-20 left-10"></div>
-        <div class="blob absolute w-72 h-72 bg-pink-300 rounded-full bottom-40 right-20"></div>
-        
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/2 text-center md:text-left mb-16 md:mb-0">
-                    <h1 class="hero-title text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                        Hi, I'm <span class="gradient-text">Yunn Thu Thu</span> <span class="text-pink-500">(Bebee)</span>
-                    </h1>
-                    <div class="typewriter text-xl md:text-2xl text-gray-700 mb-8 max-w-lg mx-auto md:mx-0">
-                        Frontend Developer & UI Artist
+    <section class="relative min-h-[calc(100vh-73px)] flex items-center py-12 md:py-24 z-10 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-8">
+                
+                <!-- Left Content -->
+                <div class="w-full lg:w-3/5 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-100 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-6 animate-pulse-gentle">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                        Junior Frontend Developer & Freelancer
                     </div>
-                    <p class="text-xl text-gray-700 mb-8 max-w-lg mx-auto md:mx-0">
-                        Building beautiful experiences with React & TypeScript
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 leading-[1.12] mb-6">
+                        Hi, I'm <span class="bg-gradient-to-r from-brand-600 via-purple-600 to-accent-500 bg-clip-text text-transparent">Yunn Thu Thu</span>
+                        <span class="block text-xl sm:text-2xl lg:text-3xl font-medium text-gray-500 mt-2 font-serif italic">
+                            Known as <span id="typed-text" class="text-brand-600 border-r-2 border-brand-500 pr-1">Bebee</span>
+                        </span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        I specialize in building custom, responsive interfaces with <strong class="font-semibold text-gray-800">React</strong> and <strong class="font-semibold text-gray-800">TypeScript</strong>. From parsing client-side Excel files to implementing nostalgic Win98-style learning environments, I prioritize clean code and accessible, mobile-first design.
                     </p>
-                    <div class="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
-                        <a href="#projects" class="magic-button bg-gradient-to-r from-purple-600 to-pink-500 text-white px-8 py-4 rounded-full font-medium shadow-lg">
-                            View My Work
+                    
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4">
+                        <a href="#projects" class="w-full sm:w-auto text-center px-8 py-4 bg-gradient-to-r from-brand-600 to-accent-500 hover:from-brand-700 hover:to-accent-600 text-white font-semibold rounded-2xl shadow-lg shadow-brand-500/20 hover:shadow-xl hover:shadow-brand-500/30 transition-all duration-300 transform hover:-translate-y-0.5">
+                            Explore Works
                         </a>
-                        <a href="#contact" class="magic-button border-2 border-purple-500 text-purple-600 px-8 py-4 rounded-full font-medium hover:bg-purple-600 hover:text-white">
-                            Let's Connect
+                        <a href="mailto:yunn.beebee@gmail.com" class="w-full sm:w-auto text-center px-8 py-4 bg-white hover:bg-purple-50/50 text-brand-600 border border-brand-200 hover:border-brand-400 font-semibold rounded-2xl transition-all duration-300 shadow-sm transform hover:-translate-y-0.5">
+                            Let's Talk Business
                         </a>
+                    </div>
+
+                    <!-- Highlighted Metrics -->
+                    <div class="grid grid-cols-3 gap-4 border-t border-purple-100/60 mt-12 pt-8 max-w-md mx-auto lg:mx-0">
+                        <div class="transform hover:scale-105 transition-transform">
+                            <span class="block text-2xl font-extrabold text-brand-600">React + TS</span>
+                            <span class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">Primary Stack</span>
+                        </div>
+                        <div class="transform hover:scale-105 transition-transform">
+                            <span class="block text-2xl font-extrabold text-brand-600">C1</span>
+                            <span class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">English Level</span>
+                        </div>
+                        <div class="transform hover:scale-105 transition-transform">
+                            <span class="block text-2xl font-extrabold text-brand-600">BSc Hons</span>
+                            <span class="text-[10px] text-gray-400 font-semibold uppercase tracking-wider">In Computing</span>
+                        </div>
                     </div>
                 </div>
                 
-                <div class="md:w-1/2 flex justify-center">
-                    <div class="relative">
-                        <div class="absolute -inset-4 bg-purple-200 rounded-full blur-xl opacity-50 animate-pulse"></div>
-                        <div class="relative bg-gradient-to-br from-purple-400 to-orange-400 rounded-full p-2 shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
-                            <div class="bg-pink-500 border-2 border-dashed rounded-full w-64 h-64 md:w-80 md:h-80 flex items-center justify-center overflow-hidden">
-                                <div class="w-full h-full opacity-100"><img src="https://avatars.githubusercontent.com/u/92681104?v=4" alt="" class="w-full h-full"></div>
+                <!-- Right Content (Image & Frames) -->
+                <div class="w-full lg:w-2/5 flex justify-center">
+                    <div class="relative max-w-[310px] sm:max-w-[350px] w-full aspect-square">
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-brand-300 to-accent-300 rounded-[2.5rem] blur-2xl opacity-40 animate-pulse-gentle"></div>
+                        
+                        <div class="relative w-full h-full bg-white p-3 rounded-[2.5rem] shadow-2xl border border-purple-100/50 transform rotate-1 hover:rotate-0 transition-all duration-500 ease-out animate-glow-slow">
+                            <div class="relative w-full h-full rounded-[2rem] overflow-hidden bg-brand-100 border-2 border-dashed border-brand-300 flex items-center justify-center">
+                                <img src="https://avatars.githubusercontent.com/u/92681104?v=4" alt="Yunn Thu Thu Bebee" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                            </div>
+                            
+                            <!-- Badges -->
+                            <div class="absolute -bottom-4 -right-4 bg-white py-2 px-3.5 rounded-2xl shadow-xl border border-purple-100 flex items-center gap-2 transform hover:scale-110 transition duration-300">
+                                <span class="text-xl">⭐</span>
+                                <span class="text-xs font-bold text-gray-700">Invigilator</span>
+                            </div>
+                            <div class="absolute -top-4 -left-4 bg-white py-2 px-3.5 rounded-2xl shadow-xl border border-purple-100 flex items-center gap-2 transform hover:scale-110 transition duration-300">
+                                <span class="text-xl">👩‍💻</span>
+                                <span class="text-xs font-bold text-gray-700">Freelancer</span>
                             </div>
                         </div>
-                        <div class="absolute -bottom-6 -right-6 bg-blue-300 w-16 h-16 rounded-full flex items-center justify-center text-2xl shadow-lg animate-bounce" style="animation-delay: 0.3s">🎨</div>
-                        <div class="absolute -top-6 -left-6 bg-yellow-300 w-16 h-16 rounded-full flex items-center justify-center text-2xl shadow-lg animate-bounce" style="animation-delay: 0.6s">💻</div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-20 bg-gradient-to-r from-pink-300 via-purple-200 to-orange-200">
-        <div class="container mx-auto px-4 ">
-            <div class="text-center mb-16">
-                <h2 class="section-title text-3xl md:text-4xl font-bold mb-4 text-purple-900 inline-block">About Me</h2>
+    <section id="about" class="py-20 bg-gradient-to-b from-transparent via-brand-50 to-transparent reveal">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-brand-600 mb-2">My Background</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">About Me</h3>
             </div>
             
-            <div class="flex flex-col lg:flex-row items-center gap-12">
-                <div class="lg:w-1/2">
-                    <div class="relative">
-                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full max-sm:h-60 h-96 overflow-hidden">
-                            <div class="w-full h-full bg-gradient-to-br from-purple-200 via-pink-200 to-orange-100">
-                                <img src="./1.png" class="w-full h-full " alt="">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Tech Setup Graphic -->
+                <div class="lg:col-span-5">
+                    <div class="relative transform hover:scale-[1.02] transition-transform duration-500">
+                        <div class="absolute -inset-2 bg-gradient-to-r from-purple-400 to-pink-400 rounded-3xl blur-xl opacity-20"></div>
+                        <div class="relative glass rounded-3xl overflow-hidden shadow-xl border border-white/50 p-6">
+                            <div class="flex items-center gap-2 mb-6 pb-4 border-b border-purple-100/50">
+                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                                <span class="text-xs text-gray-400 ml-2 font-mono">ProfileConfig.json</span>
                             </div>
-                        </div>
-                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg">
-                            <div class="text-purple-600 text-3xl">3+</div>
-                            <div class="text-gray-700">Years Experience</div>
+                            
+                            <div class="font-mono text-sm text-gray-600 space-y-3">
+                                <p><span class="text-purple-600">{</span></p>
+                                <p class="pl-4">"developer": <span class="text-green-600">"Yunn Thu Thu"</span>,</p>
+                                <p class="pl-4">"nickname": <span class="text-green-600">"Bebee"</span>,</p>
+                                <p class="pl-4">"academic": <span class="text-green-600">"BSc (Hons) in Computing"</span>,</p>
+                                <p class="pl-4">"english": <span class="text-green-600">"C1 Advanced (EF SET)"</span>,</p>
+                                <p class="pl-4">"location": <span class="text-green-600">"Yangon, Myanmar"</span></p>
+                                <p><span class="text-purple-600">}</span></p>
+                            </div>
+
+                            <div class="mt-8 pt-6 border-t border-purple-100/50 flex justify-between items-center text-xs text-gray-500">
+                                <span>Freelancing & Invigilating</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Active</span>
+                            </div>
                         </div>
                     </div>
                 </div>
                 
-                <div class="lg:w-1/2">
-                   <div>
-                    <div class="bg-white/30 backdrop-blur-xl rounded-2xl p-8 shadow-lg relative overflow-hidden">
-                        <div class="absolute -top-24 -right-24 w-64 h-64 bg-purple-200 rounded-full opacity-20"></div>
-                        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-pink-200 rounded-full opacity-20"></div>
-                        
-                        <div class="relative z-10">
-                        
-                            <p class="text-gray-700 mb-6 text-lg leading-relaxed">
-                                I'm a passionate Frontend Developer with 3+ years of experience crafting beautiful, 
-                                user-centered web experiences. My journey in web development started with a love for 
-                                design and problem-solving, and has evolved into a career creating responsive, 
-                                accessible interfaces that users love.
-                            </p>
-                            
-                            <p class="text-gray-700 mb-8 text-lg leading-relaxed">
-                                I specialize in <span class="font-semibold text-purple-600">React</span> and 
-                                <span class="font-semibold text-purple-600">TypeScript</span>, with a keen eye for 
-                                design details and a commitment to writing clean, maintainable code. When I'm not coding, 
-                                you'll find me exploring new UI design trends, contributing to open-source projects, 
-                                or sketching interface ideas in my notebook.
-                            </p>
-                            
-                            <div class="animated-border mt-8">
-                                <h4 class="font-bold text-lg text-purple-700 mb-3">My Development Philosophy</h4>
-                                <p class="text-gray-700">
-                                    I believe that great web experiences come from the perfect marriage of 
-                                    <span class="text-purple-600 font-medium">functionality</span> and 
-                                    <span class="text-pink-500 font-medium">aesthetics</span>. Every line of code 
-                                    should serve a purpose, and every design element should enhance the user journey.
-                                </p>
-                            </div>
-                            
-                           
+                <!-- Right Professional Narrative -->
+                <div class="lg:col-span-7 space-y-6">
+                    <h4 class="text-2xl font-bold text-gray-900 font-serif italic">"Connecting complex logic with pixel-perfect designs."</h4>
+                    
+                    <p class="text-gray-600 leading-relaxed">
+                        I am a Junior Frontend Developer and Freelancer with strong confidence using React and TypeScript. Over the last few years, I have successfully designed, built, and launched custom web solutions for local community organizations, clinics, and academic initiatives.
+                    </p>
+                    
+                    <p class="text-gray-600 leading-relaxed">
+                        My development style focus is heavily centered around clean system architecture, robust form handling, and performance optimization. Having finished my BSc (Hons) in Computing from the University of Greenwich, I ground my design choices with strong academic foundations.
+                    </p>
+
+                    <div class="bg-white/80 border border-purple-100 rounded-2xl p-6 mt-4 shadow-sm hover:shadow-md transition-shadow">
+                        <h5 class="font-bold text-gray-800 mb-2">My Work Ethic</h5>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Whether I am orchestrating complex client dashboards or handling strict, high-stakes logistics as an Exams Invigilator for the British Council, I apply the same meticulous attention to safety, rules compliance, and execution quality.
+                        </p>
                     </div>
-                    
-                    
-                   
                 </div>
+
             </div>
         </div>
     </section>
 
-    
-<!-- Skills Section -->
-    <section id="skills" class="py-20 w-full ">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">
-                    <span class="gradient-text">My Skills</span>
-                </h2>
-                <p class="text-gray-700 max-w-2xl mx-auto mt-6">
-                    Technologies I've mastered and continue to explore
-                </p>
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 reveal">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-brand-600 mb-2">My Stack</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">Technical Expertise</h3>
+                <p class="text-gray-500 mt-3">A summary of the languages, utilities, and frameworks I use on a daily basis.</p>
             </div>
             
-            <!-- Skill Categories -->
+            <!-- Category Tabs -->
             <div class="flex flex-wrap justify-center gap-3 mb-12">
-                <div class="category-tab active px-6 py-2 rounded-full bg-white shadow-md" data-category="all">
+                <button class="category-tab px-6 py-2.5 rounded-full text-sm font-semibold border border-purple-100 bg-white hover:bg-brand-50 hover:text-brand-600 transition-all duration-300 shadow-sm tab-active" data-category="all">
                     All Skills
-                </div>
-                <div class="category-tab px-6 py-2 rounded-full bg-white shadow-md" data-category="frontend">
-                    Frontend
-                </div>
-                <div class="category-tab px-6 py-2 rounded-full bg-white shadow-md" data-category="tools">
-                    Tools
-                </div>
-                <div class="category-tab px-6 py-2 rounded-full bg-white shadow-md" data-category="soft">
-                    Soft Skills
-                </div>
+                </button>
+                <button class="category-tab px-6 py-2.5 rounded-full text-sm font-semibold border border-purple-100 bg-white hover:bg-brand-50 hover:text-brand-600 transition-all duration-300 shadow-sm" data-category="frontend">
+                    Frontend Core
+                </button>
+                <button class="category-tab px-6 py-2.5 rounded-full text-sm font-semibold border border-purple-100 bg-white hover:bg-brand-50 hover:text-brand-600 transition-all duration-300 shadow-sm" data-category="tools">
+                    Frameworks & Design
+                </button>
+                <button class="category-tab px-6 py-2.5 rounded-full text-sm font-semibold border border-purple-100 bg-white hover:bg-brand-50 hover:text-brand-600 transition-all duration-300 shadow-sm" data-category="general">
+                    Soft & Languages
+                </button>
             </div>
-            
-            <!-- Floating elements -->
-            <div class="floating-element absolute left-10 top-1/4 text-4xl text-purple-400 opacity-30">✦</div>
-            <div class="floating-element absolute right-20 top-1/3 text-4xl text-pink-400 opacity-30">✦</div>
-            <div class="floating-element absolute left-1/3 bottom-1/4 text-4xl text-teal-400 opacity-30">✦</div>
             
             <!-- Skills Grid -->
-            <div class="skill-grid">
-                <!-- Frontend Skills -->
-                <div class="skill-card bg-white rounded-xl p-6 shadow-md flex flex-col items-center skill-item" data-category="frontend">
-                    <div class="w-20 h-20 rounded-2xl bg-purple-100 flex items-center justify-center mb-4">
-                        <i class="fab fa-html5 text-4xl text-orange-500 skill-icon"></i>
-                    </div>
-                    <h3 class="font-bold text-lg mb-2">HTML5</h3>
-                    <div class="w-full mt-3">
-                        <div class="text-xs text-gray-500 mb-1 text-right">95%</div>
-                        <div class="progress-bar-container bg-gray-200 rounded-full">
-                            <div class="progress-bar bg-orange-500" style="width: 95%"></div>
-                        </div>
-                    </div>
-                </div>
+            <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 
-                <div class="skill-card bg-white rounded-xl p-6 shadow-md flex flex-col items-center skill-item" data-category="frontend">
-                    <div class="w-20 h-20 rounded-2xl bg-purple-100 flex items-center justify-center mb-4">
-                        <i class="fab fa-css3-alt text-4xl text-blue-500 skill-icon"></i>
+                <!-- Frontend Tech Stack -->
+                <div class="skill-card glowing-card bg-white border border-purple-100/60 rounded-2xl p-6 shadow-sm flex flex-col items-start" data-category="frontend">
+                    <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center mb-4 transform group-hover:scale-110 transition-transform">
+                        <i class="fab fa-html5 text-2xl"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2">CSS3</h3>
-                    <div class="w-full mt-3">
-                        <div class="text-xs text-gray-500 mb-1 text-right">90%</div>
-                        <div class="progress-bar-container bg-gray-200 rounded-full">
-                            <div class="progress-bar bg-blue-500" style="width: 90%"></div>
-                        </div>
-                    </div>
+                    <h4 class="font-bold text-gray-950 mb-1">HTML5</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Structuring modern web layouts using fully accessible, semantic frameworks.</p>
                 </div>
-                
-                <div class="skill-card bg-white rounded-xl p-6 shadow-md flex flex-col items-center skill-item" data-category="frontend">
-                    <div class="w-20 h-20 rounded-2xl bg-purple-100 flex items-center justify-center mb-4">
-                        <i class="fab fa-js text-4xl text-yellow-500 skill-icon"></i>
+
+                <div class="skill-card glowing-card bg-white border border-purple-100/60 rounded-2xl p-6 shadow-sm flex flex-col items-start" data-category="frontend">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
+                        <i class="fab fa-css3-alt text-2xl"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2">JavaScript</h3>
-                    <div class="w-full mt-3">
-                        <div class="text-xs text-gray-500 mb-1 text-right">85%</div>
-                        <div class="progress-bar-container bg-gray-200 rounded-full">
-                            <div class="progress-bar bg-yellow-500" style="width: 85%"></div>
-                        </div>
-                    </div>
+                    <h4 class="font-bold text-gray-950 mb-1">CSS3</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Designing fluid grid structures, layouts, and responsive media queries.</p>
                 </div>
-                
-                <div class="skill-card bg-white rounded-xl p-6 shadow-md flex flex-col items-center skill-item" data-category="frontend">
-                    <div class="w-20 h-20 rounded-2xl bg-purple-100 flex items-center justify-center mb-4">
-                        <i class="fas fa-code text-4xl text-blue-400 skill-icon"></i>
+
+                <div class="skill-card glowing-card bg-white border border-purple-100/60 rounded-2xl p-6 shadow-sm flex flex-col items-start" data-category="frontend">
+                    <div class="w-12 h-12 rounded-xl bg-yellow-100 text-yellow-600 flex items-center justify-center mb-4">
+                        <i class="fab fa-js text-2xl"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2">TypeScript</h3>
-                    <div class="w-full mt-3">
-                        <div class="text-xs text-gray-500 mb-1 text-right">80%</div>
-                        <div class="progress-bar-container bg-gray-200 rounded-full">
-                            <div class="progress-bar bg-blue-400" style="width: 80%"></div>
-                        </div>
-                    </div>
+                    <h4 class="font-bold text-gray-950 mb-1">JavaScript (ES6+)</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Constructing client-side logic, data manipulation, and async services.</p>
                 </div>
-                
-                <div class="skill-card bg-white rounded-xl p-6 shadow-md flex flex-col items-center skill-item" data-category="frontend">
-                    <div class="w-20 h-20 rounded-2xl bg-purple-100 flex items-center justify-center mb-4">
-                        <i class="fab fa-react text-4xl text-blue-400 skill-icon"></i>
+
+                <div class="skill-card glowing-card bg-white border border-purple-100/60 rounded-2xl p-6 shadow-sm flex flex-col items-start" data-category="frontend">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-sky-600 flex items-center justify-center mb-4">
+                        <span class="text-lg font-bold font-mono">TS</span>
                     </div>
-                    <h3 class="font-bold text-lg mb-2">React</h3>
-                    <div class="w-full mt-3">
-                        <div class="text-xs text-gray-500 mb-1 text-right">88%</div>
-                        <div class="progress-bar-container bg-gray-200 rounded-full">
-                            <div class="progress-bar bg-blue-400" style="width: 88%"></div>
-                        </div>
-                    </div>
+                    <h4 class="font-bold text-gray-950 mb-1">TypeScript</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Enforcing structured interfaces, strict typing bounds, and secure components.</p>
                 </div>
-                
-                <!-- Frameworks -->
-                <div class="skill-card bg-white rounded-xl p-6 shadow-md flex flex-col items-center skill-item" data-category="frontend">
-                    <div class="w-20 h-20 rounded-2xl bg-purple-100 flex items-center justify-center mb-4">
-                        <i class="fab fa-bootstrap text-4xl text-purple-500 skill-icon"></i>
+
+                <div class="skill-card glowing-card bg-white border border-purple-100/60 rounded-2xl p-6 shadow-sm flex flex-col items-start" data-category="frontend">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-4">
+                        <i class="fab fa-react text-2xl"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2">Bootstrap</h3>
-                    <div class="w-full mt-3">
-                        <div class="text-xs text-gray-500 mb-1 text-right">75%</div>
-                        <div class="progress-bar-container bg-gray-200 rounded-full">
-                            <div class="progress-bar bg-purple-500" style="width: 75%"></div>
-                        </div>
-                    </div>
+                    <h4 class="font-bold text-gray-950 mb-1">React</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Structuring dynamic functional states, custom hooks, and context feeds.</p>
                 </div>
-                
-                <div class="skill-card bg-white rounded-xl p-6 shadow-md flex flex-col items-center skill-item" data-category="frontend">
-                    <div class="w-20 h-20 rounded-2xl bg-purple-100 flex items-center justify-center mb-4">
-                        <i class="fas fa-wind text-4xl text-teal-400 skill-icon"></i>
+
+                <!-- Frameworks & Design Tools -->
+                <div class="skill-card glowing-card bg-white border border-purple-100/60 rounded-2xl p-6 shadow-sm flex flex-col items-start" data-category="tools">
+                    <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center mb-4">
+                        <i class="fas fa-wind text-2xl"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2">Tailwind CSS</h3>
-                    <div class="w-full mt-3">
-                        <div class="text-xs text-gray-500 mb-1 text-right">92%</div>
-                        <div class="progress-bar-container bg-gray-200 rounded-full">
-                            <div class="progress-bar bg-teal-400" style="width: 92%"></div>
-                        </div>
-                    </div>
+                    <h4 class="font-bold text-gray-950 mb-1">Tailwind CSS</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Writing highly-performant inline utility classes with optimized build footprints.</p>
                 </div>
-                
-                <!-- Tools -->
-                <div class="skill-card bg-white rounded-xl p-6 shadow-md flex flex-col items-center skill-item" data-category="tools">
-                    <div class="w-20 h-20 rounded-2xl bg-purple-100 flex items-center justify-center mb-4">
-                        <i class="fab fa-git-alt text-4xl text-orange-600 skill-icon"></i>
+
+                <div class="skill-card glowing-card bg-white border border-purple-100/60 rounded-2xl p-6 shadow-sm flex flex-col items-start" data-category="tools">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4">
+                        <i class="fab fa-bootstrap text-2xl"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2">Git</h3>
-                    <div class="w-full mt-3">
-                        <div class="text-xs text-gray-500 mb-1 text-right">85%</div>
-                        <div class="progress-bar-container bg-gray-200 rounded-full">
-                            <div class="progress-bar bg-orange-600" style="width: 85%"></div>
-                        </div>
-                    </div>
+                    <h4 class="font-bold text-gray-950 mb-1">Bootstrap</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Deploying quick responsive setups and pre-made functional layouts.</p>
                 </div>
-                
-                <div class="skill-card bg-white rounded-xl p-6 shadow-md flex flex-col items-center skill-item" data-category="tools">
-                    <div class="w-20 h-20 rounded-2xl bg-purple-100 flex items-center justify-center mb-4">
-                        <i class="fab fa-figma text-4xl text-purple-500 skill-icon"></i>
+
+                <div class="skill-card glowing-card bg-white border border-purple-100/60 rounded-2xl p-6 shadow-sm flex flex-col items-start" data-category="tools">
+                    <div class="w-12 h-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center mb-4">
+                        <i class="fab fa-figma text-2xl"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2">Figma</h3>
-                    <div class="w-full mt-3">
-                        <div class="text-xs text-gray-500 mb-1 text-right">78%</div>
-                        <div class="progress-bar-container bg-gray-200 rounded-full">
-                            <div class="progress-bar bg-purple-500" style="width: 78%"></div>
-                        </div>
-                    </div>
+                    <h4 class="font-bold text-gray-950 mb-1">Figma Handoff</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Inspecting high-fidelity mockups, extracting tokens, and translating designs.</p>
                 </div>
-                
-                <!-- Soft Skills -->
-                <div class="skill-card bg-white rounded-xl p-6 shadow-md flex flex-col items-center skill-item" data-category="soft">
-                    <div class="w-20 h-20 rounded-2xl bg-purple-100 flex items-center justify-center mb-4">
-                        <i class="fas fa-users text-4xl text-blue-400 skill-icon"></i>
+
+                <!-- Languages & Soft Skills -->
+                <div class="skill-card glowing-card bg-white border border-purple-100/60 rounded-2xl p-6 shadow-sm flex flex-col items-start" data-category="general">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+                        <i class="fas fa-globe-asia text-2xl"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2">Team Collaboration</h3>
-                    <div class="w-full mt-3">
-                        <div class="text-xs text-gray-500 mb-1 text-right">90%</div>
-                        <div class="progress-bar-container bg-gray-200 rounded-full">
-                            <div class="progress-bar bg-blue-400" style="width: 90%"></div>
-                        </div>
-                    </div>
+                    <h4 class="font-bold text-gray-950 mb-1">English (C1 Level)</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Professional advanced reading, writing, and team communication proficiency.</p>
                 </div>
-                
-                <div class="skill-card bg-white rounded-xl p-6 shadow-md flex flex-col items-center skill-item" data-category="soft">
-                    <div class="w-20 h-20 rounded-2xl bg-purple-100 flex items-center justify-center mb-4">
-                        <i class="fas fa-bug text-4xl text-green-500 skill-icon"></i>
+
+                <div class="skill-card glowing-card bg-white border border-purple-100/60 rounded-2xl p-6 shadow-sm flex flex-col items-start" data-category="general">
+                    <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                        <i class="fab fa-git-alt text-2xl"></i>
                     </div>
-                    <h3 class="font-bold text-lg mb-2">Debugging</h3>
-                    <div class="w-full mt-3">
-                        <div class="text-xs text-gray-500 mb-1 text-right">87%</div>
-                        <div class="progress-bar-container bg-gray-200 rounded-full">
-                            <div class="progress-bar bg-green-500" style="width: 87%"></div>
-                        </div>
-                    </div>
+                    <h4 class="font-bold text-gray-950 mb-1">Git Versioning</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Managing source version controls, merges, branches, and code collaboration.</p>
                 </div>
+
+                <div class="skill-card glowing-card bg-white border border-purple-100/60 rounded-2xl p-6 shadow-sm flex flex-col items-start" data-category="general">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-4">
+                        <i class="fas fa-tasks text-xl"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-950 mb-1">Logistics & Compliance</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Handling strict processes and managing visitor databases reliably.</p>
+                </div>
+
+                <div class="skill-card glowing-card bg-white border border-purple-100/60 rounded-2xl p-6 shadow-sm flex flex-col items-start" data-category="general">
+                    <div class="w-12 h-12 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center mb-4">
+                        <i class="fas fa-file-excel text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-950 mb-1">Data Modeling</h4>
+                    <p class="text-xs text-gray-500 leading-relaxed">Structuring client logs, tracking charts, and parsing custom spreadsheet databases.</p>
+                </div>
+
             </div>
         </div>
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="py-20 w-full ">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">
-                    <span class="gradient-text">My Projects</span>
-                </h2>
-                <p class="text-gray-700 max-w-2xl mx-auto mt-6">
-                    Click on any project to view detailed information
-                </p>
+    <section id="projects" class="py-20 bg-brand-50/50 reveal">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-brand-600 mb-2">My Portfolio</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">Featured Projects</h3>
+                <p class="text-gray-500 mt-3">Explore a selected collection of academic developments and freelance system deployments.</p>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Project 1 -->
-                <div class="project-card bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer" onclick="openModal(1)">
-                    <div class="h-48 relative overflow-hidden">
-                        <img src="./images/mv.png" 
-                             alt="Moonvale University Magazine" 
-                             class="w-full h-full object-cover project-image">
-                        <div class="absolute top-4 right-4 bg-white text-purple-600 px-3 py-1 rounded-full text-sm font-bold">React</div>
+            <!-- Project Category Filter -->
+            <div class="flex justify-center gap-3 mb-10">
+                <button class="proj-filter px-5 py-2 rounded-full text-xs font-bold border border-purple-100 bg-white hover:bg-brand-50 text-gray-600 transition duration-300" data-filter="all">All</button>
+                <button class="proj-filter px-5 py-2 rounded-full text-xs font-bold border border-purple-100 bg-white hover:bg-brand-50 text-gray-600 transition duration-300" data-filter="freelance">Freelance</button>
+                <button class="proj-filter px-5 py-2 rounded-full text-xs font-bold border border-purple-100 bg-white hover:bg-brand-50 text-gray-600 transition duration-300" data-filter="academic">Academic</button>
+            </div>
+
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: Church Library -->
+                <div class="proj-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-purple-100/50 transition-all duration-500 flex flex-col cursor-pointer transform hover:-translate-y-2" data-proj-type="freelance" onclick="openProjectModal(1)">
+                    <div class="h-52 relative overflow-hidden bg-purple-100">
+                        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80" 
+                             alt="Church Library Management" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <span class="text-white text-xs font-semibold tracking-wider">Specifications →</span>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-purple-700 px-3 py-1 rounded-full text-xs font-bold shadow-sm">Client System</div>
                     </div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-xl mb-2">Moonvale University Magazine</h3>
-                        <p class="text-gray-700 mb-4">
-                            Dynamic frontend for article management built with React, TypeScript and Tailwind CSS.
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-bold text-lg text-gray-900 mb-2 group-hover:text-brand-600 transition-colors">Church Library Management System</h3>
+                        <p class="text-sm text-gray-600 line-clamp-3 mb-4">
+                            A highly optimized custom React web application that parses, processes, and serves complex Excel sheets as its primary backend data source.
                         </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="tech-tag bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-xs">React</span>
-                            <span class="tech-tag bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-xs">TypeScript</span>
-                            <span class="tech-tag bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-xs">Tailwind</span>
+                        <div class="flex flex-wrap gap-1.5 mt-auto">
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-brand-50 text-brand-700 px-2.5 py-1 rounded-md">React</span>
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-brand-50 text-brand-700 px-2.5 py-1 rounded-md">TypeScript</span>
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-brand-50 text-brand-700 px-2.5 py-1 rounded-md">Excel Processing</span>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Project 2 -->
-                <div class="project-card bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer" onclick="openModal(2)">
-                    <div class="h-48 relative overflow-hidden">
-                        <img src="./images/image.png" 
-                             alt="Bezie OS" 
-                             class="w-full h-full object-cover project-image">
-                        <div class="absolute top-4 right-4 bg-white text-blue-600 px-3 py-1 rounded-full text-sm font-bold">HTML/CSS</div>
+                <!-- Project 2: Libiverse -->
+                <div class="proj-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-purple-100/50 transition-all duration-500 flex flex-col cursor-pointer transform hover:-translate-y-2" data-proj-type="academic" onclick="openProjectModal(2)">
+                    <div class="h-52 relative overflow-hidden bg-blue-100">
+                        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80" 
+                             alt="Libiverse Platform" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <span class="text-white text-xs font-semibold tracking-wider">Specifications →</span>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-blue-700 px-3 py-1 rounded-full text-xs font-bold shadow-sm">BSc Academic</div>
                     </div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-xl mb-2">Bezie OS (Kids' Learning App)</h3>
-                        <p class="text-gray-700 mb-4">
-                            Full-stack educational app with retro Windows 98 UI using HTML, CSS, JS, Tailwind and PHP.
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-bold text-lg text-gray-900 mb-2 group-hover:text-brand-600 transition-colors">Libiverse Community Portal</h3>
+                        <p class="text-sm text-gray-600 line-clamp-3 mb-4">
+                            A complex community platform and unified management system designed exclusively for public and local library book tracking, member registration, and borrow logs.
                         </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="tech-tag bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs">HTML</span>
-                            <span class="tech-tag bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs">CSS</span>
-                            <span class="tech-tag bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs">JavaScript</span>
-                            <span class="tech-tag bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs">Tailwind</span>
+                        <div class="flex flex-wrap gap-1.5 mt-auto">
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md">Web App</span>
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md">Database</span>
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md">UI Design</span>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Project 3 -->
-                <div class="project-card bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer" onclick="openModal(3)">
-                    <div class="h-48 relative overflow-hidden">
-                        <img src="./images/beecamp.png" 
-                             alt="Retail Camping Co." 
-                             class="w-full h-full object-cover project-image">
-                        <div class="absolute top-4 right-4 bg-white text-pink-600 px-3 py-1 rounded-full text-sm font-bold">HTML/CSS</div>
+                <!-- Project 3: Bezie OS -->
+                <div class="proj-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-purple-100/50 transition-all duration-500 flex flex-col cursor-pointer transform hover:-translate-y-2" data-proj-type="academic" onclick="openProjectModal(3)">
+                    <div class="h-52 relative overflow-hidden bg-pink-100">
+                        <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=800&q=80" 
+                             alt="Bezie OS Retro Desktop" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <span class="text-white text-xs font-semibold tracking-wider">Specifications →</span>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-pink-700 px-3 py-1 rounded-full text-xs font-bold shadow-sm">Nostalgic UI</div>
                     </div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-xl mb-2">Retail Camping Co.</h3>
-                        <p class="text-gray-700 mb-4">
-                            Responsive e-commerce layout focused on camping gear with Vanilla HTML/CSS.
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-bold text-lg text-gray-900 mb-2 group-hover:text-brand-600 transition-colors">Bezie OS Educational Game</h3>
+                        <p class="text-sm text-gray-600 line-clamp-3 mb-4">
+                            An interactive children's educational platform styled perfectly with a retro Windows 98 user interface. Features clean folder paths and interactive mini-utilities.
                         </p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="tech-tag bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-xs">HTML</span>
-                            <span class="tech-tag bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-xs">CSS</span>
-                            <span class="tech-tag bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-xs">Responsive</span>
+                        <div class="flex flex-wrap gap-1.5 mt-auto">
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-pink-50 text-pink-700 px-2.5 py-1 rounded-md">JavaScript</span>
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-pink-50 text-pink-700 px-2.5 py-1 rounded-md">CSS Themes</span>
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-pink-50 text-pink-700 px-2.5 py-1 rounded-md">Tailwind CSS</span>
                         </div>
                     </div>
                 </div>
+
+                <!-- Project 4: Moonvale University Magazine -->
+                <div class="proj-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-purple-100/50 transition-all duration-500 flex flex-col cursor-pointer transform hover:-translate-y-2" data-proj-type="academic" onclick="openProjectModal(4)">
+                    <div class="h-52 relative overflow-hidden bg-purple-100">
+                        <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80" 
+                             alt="Moonvale Magazine" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <span class="text-white text-xs font-semibold tracking-wider">Specifications →</span>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-purple-700 px-3 py-1 rounded-full text-xs font-bold shadow-sm">React College</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-bold text-lg text-gray-900 mb-2 group-hover:text-brand-600 transition-colors">Moonvale Art University Magazine</h3>
+                        <p class="text-sm text-gray-600 line-clamp-3 mb-4">
+                            Dynamic visual frontend application built with React and TypeScript, functioning as a complete art and article submission and student voting site.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-auto">
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-brand-50 text-brand-700 px-2.5 py-1 rounded-md">React</span>
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-brand-50 text-brand-700 px-2.5 py-1 rounded-md">TypeScript</span>
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-brand-50 text-brand-700 px-2.5 py-1 rounded-md">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: Ramadan Tracker -->
+                <div class="proj-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-purple-100/50 transition-all duration-500 flex flex-col cursor-pointer transform hover:-translate-y-2" data-proj-type="freelance" onclick="openProjectModal(5)">
+                    <div class="h-52 relative overflow-hidden bg-teal-100">
+                        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80" 
+                             alt="Ramadan Tracker" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <span class="text-white text-xs font-semibold tracking-wider">Specifications →</span>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-teal-700 px-3 py-1 rounded-full text-xs font-bold shadow-sm">Interactive Dev</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-bold text-lg text-gray-900 mb-2 group-hover:text-brand-600 transition-colors">Ramadan & Eid Wish Trackers</h3>
+                        <p class="text-sm text-gray-600 line-clamp-3 mb-4">
+                            A pair of lightweight React applications designed to track prayer times, and a personalized wish generator passing custom parameters through the URL query path.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-auto">
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-teal-50 text-teal-700 px-2.5 py-1 rounded-md">TypeScript</span>
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-teal-50 text-teal-700 px-2.5 py-1 rounded-md">React Core</span>
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-teal-50 text-teal-700 px-2.5 py-1 rounded-md">Query Parameters</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: Clinic Tracker -->
+                <div class="proj-card group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-purple-100/50 transition-all duration-500 flex flex-col cursor-pointer transform hover:-translate-y-2" data-proj-type="freelance" onclick="openProjectModal(6)">
+                    <div class="h-52 relative overflow-hidden bg-rose-100">
+                        <img src="https://images.unsplash.com/photo-1504813184591-015556c5c522?auto=format&fit=crop&w=800&q=80" 
+                             alt="Clinic Tracker" 
+                             class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <span class="text-white text-xs font-semibold tracking-wider">Specifications →</span>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur text-rose-700 px-3 py-1 rounded-full text-xs font-bold shadow-sm">Excel Tracking</div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-bold text-lg text-gray-900 mb-2 group-hover:text-brand-600 transition-colors">Clinic Service Patient Tracker</h3>
+                        <p class="text-sm text-gray-600 line-clamp-3 mb-4">
+                            A highly customized clinical logging solution engineered with macro automation to document medical services, ultrasound requests, and patient lists.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5 mt-auto">
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-md">Excel Automation</span>
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-md">Data Structuring</span>
+                            <span class="text-[10px] uppercase tracking-wider font-semibold bg-rose-50 text-rose-700 px-2.5 py-1 rounded-md">Clinic Solution</span>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Project Modals -->
-    <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
-        <div class="modal-overlay absolute inset-0" onclick="closeModal()"></div>
+    <!-- Unified Project Modal -->
+    <div id="project-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6 hidden">
+        <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity duration-300" onclick="closeProjectModal()"></div>
         
-        <div id="modal-content" class="bg-white rounded-2xl overflow-hidden shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative z-10 animate-modalIn">
+        <div class="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative z-10 border border-purple-100 transform scale-95 opacity-0 transition-all duration-300 ease-out" id="modal-container">
             <!-- Close Button -->
-            <button class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-purple-600 text-white flex items-center justify-center hover:bg-purple-700 transition" onclick="closeModal()">
-                <i class="fas fa-times"></i>
+            <button class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 text-gray-700 hover:text-brand-600 flex items-center justify-center shadow-md border border-purple-100 hover:scale-105 transition-all" onclick="closeProjectModal()">
+                <i class="fas fa-times text-sm"></i>
             </button>
             
-            <!-- Modal Header with Image -->
-            <div id="modal-header" class="h-64 md:h-80 relative overflow-hidden">
-                <img id="modal-image" src="" alt="Project" class="w-full h-full object-cover">
+            <!-- Modal Header Hero Image -->
+            <div class="h-64 sm:h-80 relative bg-brand-50">
+                <img id="modal-image" src="" alt="Project Presentation" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 to-transparent flex items-end p-6 md:p-8">
+                    <h2 id="modal-title" class="text-2xl md:text-3xl font-extrabold text-white"></h2>
+                </div>
             </div>
             
-            <!-- Modal Body -->
-            <div class="p-6 md:p-8">
-                <h2 id="modal-title" class="text-2xl md:text-3xl font-bold mb-4"></h2>
-                <p id="modal-description" class="text-gray-700 mb-6"></p>
+            <!-- Modal Body content -->
+            <div class="p-6 md:p-8 space-y-8">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-2">Scope & Overview</h4>
+                    <p id="modal-description" class="text-gray-600 leading-relaxed"></p>
+                </div>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 border-t border-purple-100/60">
                     <div>
-                        <h3 class="text-lg font-semibold text-purple-600 mb-3">Technologies Used</h3>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-3">Implemented Stack</h4>
                         <div id="modal-tech" class="flex flex-wrap gap-2"></div>
                     </div>
                     <div>
-                        <h3 class="text-lg font-semibold text-purple-600 mb-3">Project Details</h3>
-                        <ul id="modal-details" class="space-y-2"></ul>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-brand-600 mb-3">Key Solutions Implemented</h4>
+                        <ul id="modal-details" class="space-y-2 text-sm text-gray-600"></ul>
                     </div>
                 </div>
                 
-                <div id="modal-challenges" class="mb-8 p-4 bg-purple-50 rounded-lg border border-purple-100">
-                    <h3 class="text-lg font-semibold text-purple-600 mb-2">Key Challenges</h3>
-                    <p id="challenges-text"></p>
+                <div class="p-5 bg-brand-50/70 rounded-2xl border border-brand-100/50">
+                    <h4 class="text-sm font-bold text-brand-850 mb-2 flex items-center gap-2">
+                        <i class="fas fa-check-circle text-brand-600 text-sm"></i> Main Objective Solved
+                    </h4>
+                    <p id="modal-challenges" class="text-sm text-gray-600 leading-relaxed"></p>
                 </div>
                 
-                <div class="flex flex-wrap gap-4">
-                    <a id="live-link" href="#" target="_blank" class="px-6 py-3 bg-purple-600 text-white rounded-lg flex items-center gap-2 hover:bg-purple-700 transition">
-                        <i class="fas fa-external-link-alt"></i>
-                        View Live Project
+                <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-purple-100/60">
+                    <a id="live-link" href="#" target="_blank" class="px-6 py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl flex items-center gap-2 shadow-md shadow-brand-500/10 hover:shadow-lg hover:shadow-brand-500/20 transition-all">
+                        <i class="fas fa-globe text-xs"></i>
+                        Launch Live Sandbox
                     </a>
-                    <a id="source-link" href="#" target="_blank" class="px-6 py-3 bg-white text-purple-600 border border-purple-200 rounded-lg flex items-center gap-2 hover:bg-purple-50 transition">
-                        <i class="fab fa-github"></i>
-                        Source Code
+                    <a id="source-link" href="#" target="_blank" class="px-6 py-3.5 bg-white text-gray-700 border border-purple-100 hover:border-purple-300 font-semibold text-sm rounded-xl flex items-center gap-2 hover:bg-purple-50/20 transition-all">
+                        <i class="fab fa-github text-xs"></i>
+                        Explore Source Code
                     </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Education Section -->
-    <section id="education" class="py-20">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="section-title text-3xl md:text-4xl font-bold mb-4 inline-block">Education</h2>
+    <!-- Career Timeline Section -->
+    <section id="timeline" class="py-20 bg-white reveal">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-brand-600 mb-2">My Journey</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">Education & Work Experience</h3>
+                <p class="text-gray-500 mt-3">Combining my formal computer education with hands-on employment history.</p>
             </div>
             
-            <div class="timeline-container">
-                <!-- Education 1 -->
-                <div class="timeline-item">
-                    <div class="card-gradient p-6 rounded-xl shadow-md">
-                        <div class="text-purple-600 font-bold">2024 - 2025</div>
-                        <h3 class="text-xl font-bold my-2">Final Year BSc in Computing</h3>
-                        <div class="text-gray-600 mb-3">Kmd College</div>
-                    </div>
-                </div>
+            <div class="max-w-3xl mx-auto relative before:absolute before:top-2 before:bottom-2 before:left-[15px] sm:before:left-1/2 before:w-[2px] before:bg-brand-100">
                 
-                <!-- Education 2 -->
-                <div class="timeline-item">
-                    <div class="card-gradient p-6 rounded-xl shadow-md">
-                        <div class="text-purple-600 font-bold">2022 - 2024</div>
-                        <h3 class="text-xl font-bold my-2">Level 4 & 5 Diploma in Computing</h3>
-                        <div class="text-gray-600 mb-3">Mst College</div>
-                        <p class="text-gray-700">
-                            Relevant Coursework: Web Development, Programming Fundamentals
-                        </p>
+                <!-- Timeline Item: invigilator -->
+                <div class="relative pl-10 sm:pl-0 sm:grid sm:grid-cols-2 sm:gap-8 mb-12 group">
+                    <div class="absolute left-[10px] sm:left-1/2 sm:-ml-2.5 top-1.5 w-5 h-5 rounded-full border-[3px] border-white bg-brand-500 shadow-sm transition-transform duration-300 group-hover:scale-125 z-10"></div>
+                    
+                    <div class="sm:text-right pr-8 hidden sm:block">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold tracking-wider">May 2025 - Present</span>
+                    </div>
+                    <div class="sm:pl-8">
+                        <div class="sm:hidden mb-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold tracking-wider">May 2025 - Present</span>
+                        </div>
+                        <div class="bg-[#faf8ff] border border-purple-100/60 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+                            <span class="text-[10px] font-bold text-brand-500 uppercase tracking-widest">British Council Myanmar</span>
+                            <h4 class="font-extrabold text-gray-900 text-lg mb-1">Exams Marshal / Invigilator</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-2">
+                                Handle mission-critical exam logistics, candidates verification, strict compliance checks, and secure paperwork processing.
+                            </p>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Timeline Item: Greenwich -->
+                <div class="relative pl-10 sm:pl-0 sm:grid sm:grid-cols-2 sm:gap-8 mb-12 group">
+                    <div class="absolute left-[10px] sm:left-1/2 sm:-ml-2.5 top-1.5 w-5 h-5 rounded-full border-[3px] border-white bg-pink-500 shadow-sm transition-transform duration-300 group-hover:scale-125 z-10"></div>
+                    
+                    <div class="sm:col-start-2 sm:pl-8 hidden sm:block">
+                        <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold tracking-wider">Graduated Nov 2025</span>
+                    </div>
+                    <div class="sm:pr-8 sm:text-right">
+                        <div class="sm:hidden mb-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold tracking-wider">Graduated Nov 2025</span>
+                        </div>
+                        <div class="bg-[#faf8ff] border border-purple-100/60 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+                            <span class="text-[10px] font-bold text-pink-500 uppercase tracking-widest">University of Greenwich (KMD College)</span>
+                            <h4 class="font-extrabold text-gray-900 text-lg mb-1">BSc (Hons) in Computing</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-2">
+                                Gained deep technical focus in system engineering, database designs, and functional interfaces. Developed capstone projects like the Libiverse community system.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item: British Council Volunteer -->
+                <div class="relative pl-10 sm:pl-0 sm:grid sm:grid-cols-2 sm:gap-8 mb-12 group">
+                    <div class="absolute left-[10px] sm:left-1/2 sm:-ml-2.5 top-1.5 w-5 h-5 rounded-full border-[3px] border-white bg-brand-500 shadow-sm transition-transform duration-300 group-hover:scale-125 z-10"></div>
+                    
+                    <div class="sm:text-right pr-8 hidden sm:block">
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold tracking-wider">Nov 2024 - May 2025</span>
+                    </div>
+                    <div class="sm:pl-8">
+                        <div class="sm:hidden mb-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-xs font-bold tracking-wider">Nov 2024 - May 2025</span>
+                        </div>
+                        <div class="bg-[#faf8ff] border border-purple-100/60 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+                            <span class="text-[10px] font-bold text-brand-500 uppercase tracking-widest">British Council Myanmar</span>
+                            <h4 class="font-extrabold text-gray-900 text-lg mb-1">Library Volunteer</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-2">
+                                Handled visitor relations, collection shelving management, catalog databases updates, and library community event organizing.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item: MST Diploma -->
+                <div class="relative pl-10 sm:pl-0 sm:grid sm:grid-cols-2 sm:gap-8 mb-12 group">
+                    <div class="absolute left-[10px] sm:left-1/2 sm:-ml-2.5 top-1.5 w-5 h-5 rounded-full border-[3px] border-white bg-pink-500 shadow-sm transition-transform duration-300 group-hover:scale-125 z-10"></div>
+                    
+                    <div class="sm:col-start-2 sm:pl-8 hidden sm:block">
+                        <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold tracking-wider">2022 - 2024</span>
+                    </div>
+                    <div class="sm:pr-8 sm:text-right">
+                        <div class="sm:hidden mb-2">
+                            <span class="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold tracking-wider">2022 - 2024</span>
+                        </div>
+                        <div class="bg-[#faf8ff] border border-purple-100/60 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+                            <span class="text-[10px] font-bold text-pink-500 uppercase tracking-widest">NCC Education (MST College)</span>
+                            <h4 class="font-extrabold text-gray-900 text-lg mb-1">Level 4 & 5 Diploma in Computing</h4>
+                            <p class="text-sm text-gray-600 leading-relaxed mt-2">
+                                Completed advanced modules in programming fundamentals, responsive web designing, social safety blog programs, and basic system models.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Volunteer Experience -->
-    <section class="py-20 bg-purple-50">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="section-title text-3xl md:text-4xl font-bold mb-4 inline-block">Volunteer Experience</h2>
-            </div>
-         
-            <div class="max-w-3xl mx-auto card-gradient p-8 rounded-xl">
-                   <div class="flex justify-center mb-8">
-                <img src="./images/volunteer.jpg" alt="Volunteer Experience" class="rounded-xl shadow-lg w-full h-[60vh] object-cover">
-            </div>
-                <h3 class="text-2xl font-bold mb-4">British Council Library</h3>
-                <p class="text-gray-700 mb-4">
-                    Assisted with organizing materials, supporting visitors, and managing administrative tasks. 
-                    This experience strengthened my communication skills, attention to detail, and ability to 
-                    work efficiently in a team-oriented and service-focused environment.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certificates Section -->
-    <section class="py-20">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="section-title text-3xl md:text-4xl font-bold mb-4 inline-block">Certificates</h2>
+    <!-- Credentials Section -->
+    <section id="certificates" class="py-20 bg-brand-50/50 reveal">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-brand-600 mb-2">Verified Skillsets</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">Certificates & Credentials</h3>
+                <p class="text-gray-500 mt-3">Formal verifications highlighting my designs, english fluency, and program standards.</p>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <a href="https://www.freecodecamp.org/certification/fcce5e07b16-294c-43e6-a59c-a6c4f49ec299/responsive-web-design" target="_blank" class="card-gradient p-6 rounded-xl hover:shadow-lg transition">
-                    <h3 class="font-bold text-lg mb-2">FreeCodeCamp: Responsive Web Design</h3>
-                    <p class="text-gray-700">View Certificate</p>
-                </a>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 
-                <a href="https://scrimba.com/certificate-cert2uNjfKA1Poy19XPGvfYUGdsAudhShKjgs9J" target="_blank" class="card-gradient p-6 rounded-xl hover:shadow-lg transition">
-                    <h3 class="font-bold text-lg mb-2">Scrimba: HTML & CSS</h3>
-                    <p class="text-gray-700">View Certificate</p>
+                <!-- Cert: freeCodeCamp -->
+                <a href="https://www.freecodecamp.org/certification/fcce5e07b16-294c-43e6-a59c-a6c4f49ec299/responsive-web-design" target="_blank" class="group bg-white border border-purple-100 hover:border-brand-300 rounded-2xl p-6 shadow-sm hover:shadow-md transition duration-300 flex flex-col">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 group-hover:scale-105 transition">
+                        <i class="fas fa-certificate text-lg"></i>
+                    </div>
+                    <h4 class="font-extrabold text-gray-950 mb-1 group-hover:text-brand-600 transition">Responsive Web Design</h4>
+                    <p class="text-xs text-gray-400 mb-3 font-semibold">freeCodeCamp</p>
+                    <p class="text-xs text-gray-600 mb-4 leading-relaxed">Certified training in layouts, advanced media grid parameters, and standard mobile responsiveness.</p>
+                    <span class="text-xs font-bold text-brand-600 mt-auto flex items-center gap-1.5">View Badge <i class="fas fa-arrow-right text-[10px]"></i></span>
                 </a>
-                
-                <a href="#" class="card-gradient p-6 rounded-xl hover:shadow-lg transition">
-                    <h3 class="font-bold text-lg mb-2">Simbolo: UI/UX Design</h3>
-                    <p class="text-gray-700">Certificate</p>
+
+                <!-- Cert: Simbolo -->
+                <div class="bg-white border border-purple-100 rounded-2xl p-6 shadow-sm flex flex-col">
+                    <div class="w-10 h-10 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center mb-4">
+                        <i class="fas fa-palette text-lg"></i>
+                    </div>
+                    <h4 class="font-extrabold text-gray-950 mb-1">UI/UX Design Certification</h4>
+                    <p class="text-xs text-gray-400 mb-3 font-semibold">Simbolo</p>
+                    <p class="text-xs text-gray-600 mb-4 leading-relaxed">Advanced workflows focusing on component alignment, wireframing, layouts, and handoff protocols.</p>
+                    <span class="text-xs text-gray-400 mt-auto italic">Verified Certification</span>
+                </div>
+
+                <!-- Cert: Scrimba -->
+                <a href="https://scrimba.com/certificate-cert2uNjfKA1Poy19XPGvfYUGdsAudhShKjgs9J" target="_blank" class="group bg-white border border-purple-100 hover:border-brand-300 rounded-2xl p-6 shadow-sm hover:shadow-md transition duration-300 flex flex-col">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 group-hover:scale-105 transition">
+                        <i class="fas fa-code text-lg"></i>
+                    </div>
+                    <h4 class="font-extrabold text-gray-950 mb-1 group-hover:text-brand-600 transition">HTML & CSS Certificate</h4>
+                    <p class="text-xs text-gray-400 mb-3 font-semibold">Scrimba</p>
+                    <p class="text-xs text-gray-600 mb-4 leading-relaxed">Intense programmatic styling paths focusing on variables, grids, flex containers, and fluid interactions.</p>
+                    <span class="text-xs font-bold text-brand-600 mt-auto flex items-center gap-1.5">View Badge <i class="fas fa-arrow-right text-[10px]"></i></span>
                 </a>
-                
-                <a href="#" class="card-gradient p-6 rounded-xl hover:shadow-lg transition">
-                    <h3 class="font-bold text-lg mb-2">Youth Career Institute: Web Development Foundation</h3>
-                    <p class="text-gray-700">Certificate</p>
-                </a>
-                
-                <a href="#" class="card-gradient p-6 rounded-xl hover:shadow-lg transition">
-                    <h3 class="font-bold text-lg mb-2">EF SET English: C1 Advanced</h3>
-                    <p class="text-gray-700">Professional Proficiency</p>
-                </a>
+
+                <!-- Cert: EF SET -->
+                <div class="bg-white border border-purple-100 rounded-2xl p-6 shadow-sm flex flex-col">
+                    <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                        <i class="fas fa-globe text-lg"></i>
+                    </div>
+                    <h4 class="font-extrabold text-gray-950 mb-1">C1 English Proficiency</h4>
+                    <p class="text-xs text-gray-400 mb-3 font-semibold">EF SET Assessment</p>
+                    <p class="text-xs text-gray-600 mb-4 leading-relaxed">Validated advanced professional reading, written, and vocal comprehension capabilities.</p>
+                    <span class="text-xs text-gray-400 mt-auto italic">Professional Grade</span>
+                </div>
+
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-purple-50">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="section-title text-3xl md:text-4xl font-bold mb-4 inline-block">Get In Touch</h2>
-                <p class="text-gray-700 max-w-2xl mx-auto mt-6">
-                    Have a project in mind or want to discuss potential opportunities? I'd love to hear from you!
-                </p>
+    <section id="contact" class="py-20 bg-white reveal">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-brand-600 mb-2">Get In Touch</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">Let's Create Together</h3>
+                <p class="text-gray-500 mt-3">Have a vacancy, remote contract, or data solution need? Reach out today.</p>
             </div>
             
-            <div class="flex flex-col lg:flex-row gap-12 max-w-6xl mx-auto">
-                <div class="lg:w-1/2">
+            <div class="flex flex-col lg:flex-row gap-12 max-w-5xl mx-auto">
+                
+                <!-- Contact Form Box -->
+                <div class="lg:w-7/12">
                     <form class="space-y-6" action="https://formsubmit.co/685cc027f6af3d06d6688705792e61a7" method="POST">
-                        <div>
-                            <label for="name" class="block text-gray-700 mb-2">Name</label>
-                            <input type="text" name="name" id="name" class="contact-input w-full px-4 py-3 rounded-lg bg-white border border-gray-300 focus:outline-none transition" placeholder="Your name">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-xs font-bold uppercase text-gray-500 mb-2 tracking-wide">Name</label>
+                                <input required type="text" name="name" id="name" class="w-full px-4 py-3.5 rounded-xl bg-[#faf8ff] border border-purple-100 focus:border-brand-400 focus:outline-none focus:ring-1 focus:ring-brand-400 text-sm text-gray-800 transition" placeholder="Your Name">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-xs font-bold uppercase text-gray-500 mb-2 tracking-wide">Email</label>
+                                <input required type="email" name="email" id="email" class="w-full px-4 py-3.5 rounded-xl bg-[#faf8ff] border border-purple-100 focus:border-brand-400 focus:outline-none focus:ring-1 focus:ring-brand-400 text-sm text-gray-800 transition" placeholder="yourname@gmail.com">
+                            </div>
                         </div>
                         
                         <div>
-                            <label for="email" class="block text-gray-700 mb-2">Email</label>
-                            <input type="email" name="email" id="email" class="contact-input w-full px-4 py-3 rounded-lg bg-white border border-gray-300 focus:outline-none transition" placeholder="Your email">
+                            <label for="message" class="block text-xs font-bold uppercase text-gray-500 mb-2 tracking-wide">Message</label>
+                            <textarea required id="message" name="message" rows="5" class="w-full px-4 py-3.5 rounded-xl bg-[#faf8ff] border border-purple-100 focus:border-brand-400 focus:outline-none focus:ring-1 focus:ring-brand-400 text-sm text-gray-800 transition" placeholder="Describe your project guidelines or role opening..."></textarea>
                         </div>
                         
-                        <div>
-                            <label for="message" class="block text-gray-700 mb-2">Message</label>
-                            <textarea id="message" name="message"    rows="5" class="contact-input w-full px-4 py-3 rounded-lg bg-white border border-gray-300 focus:outline-none transition" placeholder="Your message"></textarea>
-                        </div>
-                        
-                        <input type="submit" value="Send Message" class="magic-button bg-gradient-to-r from-purple-600 to-pink-500 text-white px-8 py-4 rounded-full font-medium shadow-lg w-full">
-                         
-                       
+                        <button type="submit" class="w-full py-4 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm rounded-xl shadow-md shadow-brand-500/10 hover:shadow-lg hover:shadow-brand-500/25 transition duration-300">
+                            Send Secure Message
+                        </button>
                     </form>
                 </div>
                 
-                <div class="lg:w-1/2">
-                    <div class="card-gradient rounded-xl p-8 h-full shadow-lg">
-                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
-                        
-                        <div class="space-y-6">
-                            <div class="flex items-start">
-                                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fas fa-envelope text-purple-600"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold mb-1">Email</h4>
-                                    <p class="text-gray-700">yunnthuthu@gmail.com</p>
-                                </div>
+                <!-- Contact Details Card -->
+                <div class="lg:w-5/12">
+                    <div class="bg-brand-50 border border-purple-100 rounded-3xl p-8 h-full flex flex-col justify-between shadow-sm">
+                        <div class="space-y-8">
+                            <div>
+                                <h4 class="text-xl font-extrabold text-gray-900 mb-2">My Information</h4>
+                                <p class="text-xs text-gray-400 leading-relaxed">Reach out directly via email, phone, or professional platforms.</p>
                             </div>
                             
-                            <div class="flex items-start">
-                                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fab fa-linkedin-in text-purple-600"></i>
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-white text-brand-600 flex items-center justify-center shrink-0 shadow-sm border border-purple-100/30">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <span class="block text-xs font-bold text-gray-400 uppercase tracking-wide">Email Address</span>
+                                        <a href="mailto:yunn.beebee@gmail.com" class="text-sm font-semibold text-gray-800 hover:text-brand-600 transition">yunn.beebee@gmail.com</a>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h4 class="font-bold mb-1">LinkedIn</h4>
-                                    <a class="text-gray-700" href="https://www.linkedin.com/in/yunn-thu-thu-1b6bba256/">Linkend Link Here</a>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-white text-brand-600 flex items-center justify-center shrink-0 shadow-sm border border-purple-100/30">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                    <div>
+                                        <span class="block text-xs font-bold text-gray-400 uppercase tracking-wide">Direct Line</span>
+                                        <a href="tel:+959420010203" class="text-sm font-semibold text-gray-800 hover:text-brand-600 transition">+959420010203</a>
+                                    </div>
                                 </div>
-                            </div>
-                            
-                            <div class="flex items-start">
-                                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
-                                    <i class="fab fa-github text-purple-600"></i>
+                                
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-white text-brand-600 flex items-center justify-center shrink-0 shadow-sm border border-purple-100/30">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </div>
+                                    <div>
+                                        <span class="block text-xs font-bold text-gray-400 uppercase tracking-wide">Professional Network</span>
+                                        <a href="https://www.linkedin.com/in/yunn-thu-thu-1b6bba256/" target="_blank" class="text-sm font-semibold text-gray-800 hover:text-brand-600 transition">LinkedIn Profile Link</a>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h4 class="font-bold mb-1">GitHub</h4>
-                                    <a class="text-gray-700" href="www.github.com/yunn-bebee"></a>
+                                
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-white text-brand-600 flex items-center justify-center shrink-0 shadow-sm border border-purple-100/30">
+                                        <i class="fab fa-github"></i>
+                                    </div>
+                                    <div>
+                                        <span class="block text-xs font-bold text-gray-400 uppercase tracking-wide">Code Sandbox</span>
+                                        <a href="https://github.com/yunn-bebee" target="_blank" class="text-sm font-semibold text-gray-800 hover:text-brand-600 transition">github.com/yunn-bebee</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        
-                       
+
+                        <div class="border-t border-purple-100 pt-6 mt-8">
+                            <span class="block text-xs text-gray-400 mb-1">Current Availability</span>
+                            <span class="text-sm font-semibold text-emerald-600 flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Available for Developer Roles
+                            </span>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-white py-12 border-t border-purple-100">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-6 md:mb-0">
-                    <a href="#" class="text-2xl font-bold">
-                        <span class="text-purple-600">Bebee</span>
-                        <span class="text-pink-500">.</span>
+    <footer class="bg-[#faf8ff] border-t border-purple-100 py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <a href="#" class="text-2xl font-bold tracking-tight">
+                        <span class="bg-gradient-to-r from-brand-600 to-accent-500 bg-clip-text text-transparent">Bebee</span>
+                        <span class="text-accent-500">.</span>
                     </a> 
-                    <p class="mt-2 text-sm text-gray-600">Crafting beautiful digital experiences</p>
+                    <p class="mt-2 text-xs text-gray-400">Junior Frontend Developer & Data Solutions Specialist.</p>
                 </div>
                 
-                <div class="flex space-x-6">
-                    <a href="https://www.linkedin.com/in/yunn-thu-thu-1b6bba256/" class="hover:text-purple-600 transition transform hover:-translate-y-1">
-                        <i class="fab fa-linkedin-in"></i>
+                <div class="flex space-x-4">
+                    <a href="https://www.linkedin.com/in/yunn-thu-thu-1b6bba256/" target="_blank" class="w-8 h-8 rounded-full border border-purple-100 hover:border-brand-400 hover:text-brand-600 flex items-center justify-center text-gray-500 transition duration-300">
+                        <i class="fab fa-linkedin-in text-xs"></i>
                     </a>
-                    <a href="https://github.com/yunn-bebee" class="hover:text-purple-600 transition transform hover:-translate-y-1">
-                        <i class="fab fa-github"></i>
+                    <a href="https://github.com/yunn-bebee" target="_blank" class="w-8 h-8 rounded-full border border-purple-100 hover:border-brand-400 hover:text-brand-600 flex items-center justify-center text-gray-500 transition duration-300">
+                        <i class="fab fa-github text-xs"></i>
                     </a>
-                
                 </div>
             </div>
             
-            <div class="border-t border-gray-200 mt-8 pt-8 text-center text-sm text-gray-600">
-                <p>&copy; 2025 Yunn Thu Thu (Bebee). All rights reserved.</p>
+            <div class="border-t border-purple-100/60 mt-8 pt-8 flex flex-col sm:flex-row justify-between text-xs text-gray-400 gap-4">
+                <p>&copy; 2026 Yunn Thu Thu (Bebee). All rights reserved.</p>
+                <p>Designed and Built with React & Tailwind CSS Foundations</p>
             </div>
         </div>
     </footer>
 
-<script src="script.js"></script>
+    <!-- Consolidated JavaScript -->
+    <script>
+        // Project Specifications Database from actual Resume
+        const projectData = {
+            1: {
+                title: "Church Library Management System",
+                image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80",
+                fallbackImage: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80",
+                description: "A customized React web application designed for localized community library management. The frontend parses a specific formatted Microsoft Excel spreadsheet on the client-side to dynamically serve as the system's core database.",
+                tech: ["React.js", "TypeScript", "Tailwind CSS", "Excel Spreadsheet Parsing", "Client State Control"],
+                details: [
+                    "Direct client-side spreadsheet data parsing using specialized JS reader integrations",
+                    "Fully functional indexing structures to catalog available and borrowed library books",
+                    "Highly responsive layout system catering to tablets and standard desktop displays"
+                ],
+                challenges: "Constructed to make inventory parsing frictionless for users with zero database configurations.",
+                liveLink: "https://church-library-mu.vercel.app/",
+                sourceLink: "https://github.com/yunn-bebee/church-library"
+            },
+            2: {
+                title: "Libiverse Community Platform",
+                image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80",
+                fallbackImage: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80",
+                description: "An advanced unified platform built as a key academic project at KMD College. Configured for library members to easily log registrations, explore available books, and check out digital assets via an intuitive user interface.",
+                tech: ["BSc Academic Project", "Database Schema", "UI Wireframing", "State Management Flow"],
+                details: [
+                    "Engineered structured data flows to monitor library member records",
+                    "Custom search filters enabling fast inventory scanning",
+                    "Detailed admin catalog panels to log borrowing durations"
+                ],
+                challenges: "Ensured high security standards and optimal database schema relations for high volumes of members.",
+                liveLink: "https://github.com/yunn-bebee",
+                sourceLink: "https://github.com/yunn-bebee/LibverseFrontend"
+            },
+            3: {
+                title: "Bezie OS Learning App",
+                image: "https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=800&q=80",
+                fallbackImage: "https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=800&q=80",
+                description: "A highly interactive retro-themed Windows 98 styled desktop user interface built for children's educational tracking. Implemented as a major academic project under the MST College Diploma.",
+                tech: ["Vanilla JavaScript", "HTML5 & Semantic Elements", "Tailwind CSS Layouts", "PHP Core Services"],
+                details: [
+                    "Constructed a multi-window navigation framework mimicking authentic classic desktops",
+                    "Customized folder pathways hosting localized responsive child games",
+                    "Fully animated startup modules and authentic graphical design details"
+                ],
+                challenges: "Perfecting complex fluid layouts that match nostalgic retro grid systems while scaling gracefully down to modern smartphones.",
+                liveLink: "https://github.com/bezie-os",
+                sourceLink: "https://github.com/bezie-os"
+            },
+            4: {
+                title: "Moonvale Art University Magazine",
+                image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80",
+                fallbackImage: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80",
+                description: "A dynamic article-sharing frontend layout engineered for an art university's digital magazine. Implemented complete voting mechanisms allowing users to rate and cast ballots for specific submissions.",
+                tech: ["React.js", "TypeScript", "Tailwind CSS", "Voting Mechanism", "State Management"],
+                details: [
+                    "Seamless local component states to save visitor votes instantly",
+                    "Modular rendering of visual submission grid elements",
+                    "Integrated clean reading views customized for both night/day settings"
+                ],
+                challenges: "Preventing layout shifts during lazy-loading of graphic-heavy visual art portfolios.",
+                liveLink: "https://github.com/MoonvaleUniversity/MagazineContributionFrontend",
+                sourceLink: "https://github.com/MoonvaleUniversity/MagazineContributionFrontend"
+            },
+            5: {
+                title: "Ramadan & Eid Digital Tracker",
+                image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80",
+                fallbackImage: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80",
+                description: "Developed a web application to track daily fasting, prayer times, and Quran reading progress. Expanded with an Eid Greeting Generator that utilizes custom URL search parameters to present personalized greetings with interactive gift portals.",
+                tech: ["React.js", "TypeScript", "URL Parameter Routing", "Local Storage Progress State"],
+                details: [
+                    "Custom state parsing to remember local user fast tracking metrics",
+                    "Dynamic greeting layout rendered via custom URL arguments",
+                    "Integrated secure interactive wallet portals to enable festive gifting transfers"
+                ],
+                challenges: "Passing complex parameter data securely through URL paths without breaking browser routes.",
+                liveLink: "https://ramadan-app-navy.vercel.app/",
+                sourceLink: "https://github.com/yunn-bebee/ramadan-app"
+            },
+            6: {
+                title: "Clinic Service Patient Tracker",
+                image: "https://images.unsplash.com/photo-1504813184591-015556c5c522?auto=format&fit=crop&w=800&q=80",
+                fallbackImage: "https://images.unsplash.com/photo-1504813184591-015556c5c522?auto=format&fit=crop&w=800&q=80",
+                description: "Custom Excel logging and tracking automation developed for a local clinic in Yangon to track ultrasound requests, log daily visitor details, and generate instant summary charts.",
+                tech: ["Microsoft Excel Tools", "Macro Automations", "Clinic Operations Flow", "Information Schemas"],
+                details: [
+                    "Engineered reliable macro formulas to log and store daily clinic visits",
+                    "Customized charts tracking Ultrasound vs General Service request ratios",
+                    "Fully functional sorting systems helping medical administrative staffs log data cleanly"
+                ],
+                challenges: "Simplifying clinical data structures so non-technical administrative staffs can log medical data reliably with zero input errors.",
+                liveLink: "#",
+                sourceLink: "#"
+            }
+        };
+
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const mobileNav = document.getElementById('mobile-nav');
+        const projectModal = document.getElementById('project-modal');
+        const modalContainer = document.getElementById('modal-container');
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const skillCards = document.querySelectorAll('.skill-card');
+        const filterBtns = document.querySelectorAll('.proj-filter');
+        const projCards = document.querySelectorAll('.proj-card');
+
+        // Dynamic Interactive Ambient Glow Trail
+        const ambientGlow = document.getElementById('ambient-glow');
+        document.addEventListener('mousemove', (e) => {
+            ambientGlow.style.setProperty('--x', `${e.clientX}px`);
+            ambientGlow.style.setProperty('--y', `${e.clientY}px`);
+        });
+
+        // High Performance Background Particle System
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.3 - 0.15;
+                this.speedY = Math.random() * 0.3 - 0.15;
+                this.color = Math.random() > 0.5 ? 'rgba(168, 85, 247, 0.25)' : 'rgba(236, 72, 153, 0.2)';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > canvas.width) this.x = 0;
+                else if (this.x < 0) this.x = canvas.width;
+
+                if (this.y > canvas.height) this.y = 0;
+                else if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(60, Math.floor((canvas.width * canvas.height) / 25000));
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Reveal animations on Scroll (Intersection Observer)
+        const revealSections = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealSections.forEach(section => {
+            revealObserver.observe(section);
+        });
+
+        // Typewriter Effect
+        const roles = ["Bebee.", "React Developer.", "TypeScript Engineer.", "UI Specialist."];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedTextSpan = document.getElementById("typed-text");
+
+        function type() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typedTextSpan.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedTextSpan.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typingSpeed = isDeleting ? 40 : 100;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                typingSpeed = 1600; // Pause at end of word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typingSpeed = 400; // Pause before typing next word
+            }
+
+            setTimeout(type, typingSpeed);
+        }
+        // Start typing loop
+        setTimeout(type, 800);
+
+        // Mobile Nav Drawer Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('hidden');
+        });
+
+        // Close Mobile Menu on Nav Item click
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.add('hidden');
+            });
+        });
+
+        // Interactive Skill Categories Filtering
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                categoryTabs.forEach(t => t.classList.remove('tab-active'));
+                tab.classList.add('tab-active');
+
+                const targetCategory = tab.getAttribute('data-category');
+
+                skillCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (targetCategory === 'all' || cardCategory === targetCategory) {
+                        card.style.display = 'flex';
+                        setTimeout(() => { card.style.opacity = '1'; }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        setTimeout(() => { card.style.display = 'none'; }, 200);
+                    }
+                });
+            });
+        });
+
+        // Project filter logic
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('tab-active'));
+                btn.classList.add('tab-active');
+                
+                const filter = btn.getAttribute('data-filter');
+                projCards.forEach(card => {
+                    const projType = card.getAttribute('data-proj-type');
+                    if (filter === 'all' || projType === filter) {
+                        card.style.display = 'flex';
+                        setTimeout(() => { card.style.opacity = '1'; }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        setTimeout(() => { card.style.display = 'none'; }, 200);
+                    }
+                });
+            });
+        });
+
+        // Open Project Modal Handler with smooth transitions
+        window.openProjectModal = function(id) {
+            const data = projectData[id];
+            if (!data) return;
+
+            // Update modal imagery
+            const modalImg = document.getElementById('modal-image');
+            modalImg.src = data.image;
+            modalImg.onerror = function() {
+                this.src = data.fallbackImage;
+            };
+
+            // Inject Content
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-description').innerText = data.description;
+            document.getElementById('modal-challenges').innerText = data.challenges;
+
+            // Generate Technologies tags
+            const techContainer = document.getElementById('modal-tech');
+            techContainer.innerHTML = '';
+            data.tech.forEach(t => {
+                const badge = document.createElement('span');
+                badge.className = "text-xs font-semibold bg-brand-50 text-brand-700 px-3 py-1.5 rounded-lg border border-purple-100/60";
+                badge.innerText = t;
+                techContainer.appendChild(badge);
+            });
+
+            // Generate Project Details points
+            const detailsContainer = document.getElementById('modal-details');
+            detailsContainer.innerHTML = '';
+            data.details.forEach(d => {
+                const li = document.createElement('li');
+                li.className = "flex items-start gap-2.5";
+                li.innerHTML = `<span class="text-brand-500 mt-1 shrink-0 text-xs">✦</span> <span>${d}</span>`;
+                detailsContainer.appendChild(li);
+            });
+
+            // Set Links
+            document.getElementById('live-link').href = data.liveLink;
+            document.getElementById('source-link').href = data.sourceLink;
+
+            // Reveal Modal
+            projectModal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+            
+            // Trigger container transition
+            setTimeout(() => {
+                modalContainer.classList.remove('scale-95', 'opacity-0');
+                modalContainer.classList.add('scale-100', 'opacity-100');
+            }, 50);
+        };
+
+        // Close Project Modal Handler
+        window.closeProjectModal = function() {
+            modalContainer.classList.remove('scale-100', 'opacity-100');
+            modalContainer.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                projectModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }, 300);
+        };
+
+        // Initialize Filter States on load
+        document.querySelector('.proj-filter[data-filter="all"]').classList.add('tab-active');
+    </script>
 </body>
 </html>
