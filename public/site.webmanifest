@@ -1,0 +1,25 @@
+{
+  "name": "Bebee Portfolio",
+  "short_name": "Bebee",
+  "description": "Portfolio of Yunn Thu Thu (Bebee), React and TypeScript developer, Laravel builder, and founder of Arbitra studio.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8ff",
+  "theme_color": "#9333ea",
+  "categories": ["portfolio", "web development", "frontend"],
+  "orientation": "portrait",
+  "screenshots": [
+    {
+      "src": "/images/moonvale.webp",
+      "sizes": "975x483",
+      "type": "image/webp",
+      "form_factor": "wide"
+    },
+    {
+      "src": "/images/bezie-os.webp",
+      "sizes": "1858x925",
+      "type": "image/webp",
+      "form_factor": "wide"
+    }
+  ]
+}

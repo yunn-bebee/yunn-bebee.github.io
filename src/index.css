@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Palette 1 (Default): Lavender Dream — Light */
+  --bg-canvas: #faf8ff;
+  --bg-surface: rgba(255, 255, 255, 0.86);
+  --bg-surface-solid: #ffffff;
+  --bg-surface-muted: #f4ebff;
+  --bg-tint: #f8f3ff;
+  --border-subtle: rgba(168, 85, 247, 0.16);
+  --border-strong: rgba(147, 51, 234, 0.28);
+
+  --text-primary: #181024;
+  --text-secondary: #4a3f5c;
+  --text-muted: #6f6282;
+
+  --accent-primary: #9333ea;
+  --accent-secondary: #db2777;
+  --accent-hover: #7e22ce;
+  --accent-fg: #ffffff;
+  --accent-soft: #f4ebff;
+  --accent-soft-text: #7e22ce;
+  --accent-ring: #9333ea;
+  --glow-a: rgba(192, 132, 252, 0.34);
+  --glow-b: rgba(244, 114, 182, 0.26);
+  --card-shadow: 0 18px 40px -18px rgba(147, 51, 234, 0.16);
+}
+
+:root[data-palette="coral"] {
+  /* Palette 2: Sunset Rose — Light */
+  --bg-canvas: #fffaf8;
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-surface-solid: #ffffff;
+  --bg-surface-muted: #fff1f2;
+  --bg-tint: #fff5f5;
+  --border-subtle: rgba(225, 29, 72, 0.14);
+  --border-strong: rgba(225, 29, 72, 0.28);
+
+  --text-primary: #1f1215;
+  --text-secondary: #573d43;
+  --text-muted: #7c6066;
+
+  --accent-primary: #be123c;
+  --accent-secondary: #ea580c;
+  --accent-hover: #9f1239;
+  --accent-fg: #ffffff;
+  --accent-soft: #ffe4e6;
+  --accent-soft-text: #9f1239;
+  --accent-ring: #e11d48;
+  --glow-a: rgba(251, 113, 133, 0.28);
+  --glow-b: rgba(251, 146, 60, 0.24);
+  --card-shadow: 0 18px 40px -18px rgba(225, 29, 72, 0.15);
+}
+
+.dark {
+  /* Palette 1: Lavender Dream — Dark */
+  --bg-canvas: #0f0a19;
+  --bg-surface: rgba(25, 18, 40, 0.84);
+  --bg-surface-solid: #191228;
+  --bg-surface-muted: #24193a;
+  --bg-tint: #150e23;
+  --border-subtle: rgba(192, 132, 252, 0.18);
+  --border-strong: rgba(192, 132, 252, 0.34);
+
+  --text-primary: #f8f5ff;
+  --text-secondary: #d8cfea;
+  --text-muted: #a699be;
+
+  --accent-primary: #c084fc;
+  --accent-secondary: #f472b6;
+  --accent-hover: #d8b4fe;
+  --accent-fg: #140b24;
+  --accent-soft: rgba(168, 85, 247, 0.18);
+  --accent-soft-text: #e9d5ff;
+  --accent-ring: #c084fc;
+  --glow-a: rgba(147, 51, 234, 0.26);
+  --glow-b: rgba(236, 72, 153, 0.20);
+  --card-shadow: 0 22px 45px -20px rgba(0, 0, 0, 0.55);
+}
+
+.dark[data-palette="coral"] {
+  /* Palette 2: Sunset Rose — Dark */
+  --bg-canvas: #140b0e;
+  --bg-surface: rgba(31, 17, 22, 0.86);
+  --bg-surface-solid: #1f1116;
+  --bg-surface-muted: #2e1820;
+  --bg-tint: #190d11;
+  --border-subtle: rgba(251, 113, 133, 0.18);
+  --border-strong: rgba(251, 113, 133, 0.34);
+
+  --text-primary: #fff5f6;
+  --text-secondary: #ebd0d5;
+  --text-muted: #b8989f;
+
+  --accent-primary: #fb7185;
+  --accent-secondary: #fb923c;
+  --accent-hover: #fda4af;
+  --accent-fg: #19090d;
+  --accent-soft: rgba(244, 63, 94, 0.18);
+  --accent-soft-text: #fecdd3;
+  --accent-ring: #fb7185;
+  --glow-a: rgba(225, 29, 72, 0.24);
+  --glow-b: rgba(234, 88, 12, 0.20);
+  --card-shadow: 0 22px 45px -20px rgba(0, 0, 0, 0.55);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.brand-gradient {
+  background-image: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+}
+
+.brand-gradient-text {
+  background-image: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--card-shadow);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
