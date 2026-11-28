@@ -78,8 +78,8 @@ export const ABOUT_CONFIG_JSON = {
   location: 'Yangon, Myanmar',
   studio: 'Arbitra (arbitra.asia)',
   education: [
-    'MSc Computer Science — University of Wolverhampton (Expected Sept 2027)',
-    'BSc (Hons) Computing — University of Greenwich (First Class, 2025)',
+    'MSc Computer Science, University of Wolverhampton (Expected Sept 2027)',
+    'BSc (Hons) Computing, University of Greenwich (First Class, 2025)',
   ],
   english: 'C1 (EF SET)',
   focus: ['React', 'TypeScript', 'Laravel', 'PHP', 'AI-powered web apps'],
@@ -120,7 +120,9 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Client web application built with React and TypeScript that processes structured Excel data and works as an offline-friendly PWA.',
     tech: ['React', 'TypeScript', 'Excel Data', 'PWA'],
-    screenshot: null,
+    screenshot: '/assets/aistudio/image_887c14f1.png',
+    screenshotAlt:
+      'Church Library Management System dashboard showing catalog counts, availability lookup, and language charts',
     caseStudy: {
       problem:
         'A local client needed a dependable library management tool capable of reading their existing spreadsheet data and remaining usable without constant connectivity.',
@@ -140,7 +142,9 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'Community platform featuring forums, blogs, and discussion threads, backed by a modular Laravel API and a React frontend.',
     tech: ['React', 'Laravel', 'PHP', 'SQL'],
-    screenshot: null,
+    screenshot: '/assets/aistudio/Screenshot__192__10b46aa6.png',
+    screenshotAlt:
+      'Libiverse community platform header and reading journey callout screen',
     caseStudy: {
       problem:
         'Readers and community library members needed a unified platform combining library tracking with structured discussions through forums, blogs, and threads.',
@@ -269,7 +273,7 @@ export const TIMELINE: TimelineEntry[] = [
   {
     id: 'greenwich-bsc',
     kind: 'education',
-    title: 'BSc (Hons) Computing — First Class Honours',
+    title: 'BSc (Hons) Computing (First Class Honours)',
     organization: 'University of Greenwich (KMD College)',
     period: '2025',
     summary:

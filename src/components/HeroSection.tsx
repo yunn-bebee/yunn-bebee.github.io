@@ -185,7 +185,7 @@ export function HeroSection({
               <strong className="font-semibold text-[var(--text-primary)]">
                 Laravel &amp; PHP
               </strong>{' '}
-              backends—blending clean modern engineering with playful retro-OS personality.
+              backends, blending clean modern engineering with playful retro-OS personality.
             </motion.p>
 
             {/* Primary CTAs */}

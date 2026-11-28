@@ -192,7 +192,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 ) : (
                   <p className="font-mono text-xs text-[var(--text-muted)]">
                     {project.statusBadge === 'Client project (private)'
-                      ? 'Private client delivery — live deployment and source are restricted.'
+                      ? 'Private client delivery. Live deployment and source are restricted.'
                       : 'Project URL: [ADD LINK]'}
                   </p>
                 )}

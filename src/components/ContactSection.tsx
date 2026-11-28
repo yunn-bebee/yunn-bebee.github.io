@@ -92,15 +92,14 @@ export function ContactSection() {
               noValidate
               className="glass-card rounded-3xl border border-[var(--border-subtle)] overflow-hidden h-full flex flex-col"
             >
-              <div className="px-6 py-3.5 bg-[var(--bg-surface-muted)]/70 border-b border-[var(--border-subtle)] flex items-center justify-between">
+              <div className="px-6 py-3.5 bg-[var(--bg-surface-muted)]/70 border-b border-[var(--border-subtle)] flex items-center gap-3">
+                <span aria-hidden="true" className="inline-flex items-center gap-1.5 shrink-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-400/85" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400/85" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/85" />
+                </span>
                 <span className="font-mono text-xs font-medium text-[var(--text-secondary)]">
                   send_message.form
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-xs text-[var(--text-muted)] tracking-widest select-none"
-                >
-                  [_] [□] [×]
                 </span>
               </div>
 
@@ -210,7 +209,7 @@ export function ContactSection() {
                   >
                     Form endpoint is currently set to the placeholder{' '}
                     <code className="font-mono">[ADD_FORMSPREE_ID]</code>. Your message
-                    passed validation—please email{' '}
+                    passed validation. Please email{' '}
                     <a
                       href={`mailto:${PROFILE.email}`}
                       className="font-semibold text-[var(--accent-primary)] underline underline-offset-2"

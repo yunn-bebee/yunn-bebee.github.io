@@ -99,7 +99,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             Featured Projects
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-3">
-            Client deliveries, academic capstones, and creative web builds—open any
+            Client deliveries, academic capstones, and creative web builds. Open any
             window for the full Problem, Solution, Stack, and Result breakdown.
           </p>
         </div>
@@ -156,17 +156,18 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               whileHover={{ y: -5 }}
               className="group glass-card rounded-3xl border border-[var(--border-subtle)] hover:border-[var(--border-strong)] overflow-hidden flex flex-col transition-colors duration-200"
             >
-              {/* Subtle Retro-OS Window Header */}
-              <div className="px-5 py-2.5 bg-[var(--bg-surface-muted)]/70 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
-                <span className="font-mono text-[11px] font-medium text-[var(--text-secondary)] truncate">
-                  {project.windowFile}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-[11px] text-[var(--text-muted)] tracking-widest shrink-0 select-none"
-                >
-                  [_] [□] [×]
-                </span>
+              {/* Window Header */}
+              <div className="px-5 py-3 bg-[var(--bg-surface-muted)]/70 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span aria-hidden="true" className="inline-flex items-center gap-1.5 shrink-0">
+                    <span className="w-2.5 h-2.5 rounded-full bg-rose-400/85" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/85" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/85" />
+                  </span>
+                  <span className="font-mono text-[11px] font-medium text-[var(--text-secondary)] truncate">
+                    {project.windowFile}
+                  </span>
+                </div>
               </div>
 
               {/* Screenshot / Illustrated Placeholder */}

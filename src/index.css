@@ -6,7 +6,7 @@
   --font-serif: "Playfair Display", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Palette 1 (Default): Lavender Dream — Light */
+  /* Palette 1 (Default): Lavender Dream (Light) */
   --bg-canvas: #faf8ff;
   --bg-surface: rgba(255, 255, 255, 0.86);
   --bg-surface-solid: #ffffff;
@@ -32,7 +32,7 @@
 }
 
 :root[data-palette="coral"] {
-  /* Palette 2: Sunset Rose — Light */
+  /* Palette 2: Sunset Rose (Light) */
   --bg-canvas: #fffaf8;
   --bg-surface: rgba(255, 255, 255, 0.88);
   --bg-surface-solid: #ffffff;
@@ -58,7 +58,7 @@
 }
 
 .dark {
-  /* Palette 1: Lavender Dream — Dark */
+  /* Palette 1: Lavender Dream (Dark) */
   --bg-canvas: #0f0a19;
   --bg-surface: rgba(25, 18, 40, 0.84);
   --bg-surface-solid: #191228;
@@ -84,7 +84,7 @@
 }
 
 .dark[data-palette="coral"] {
-  /* Palette 2: Sunset Rose — Dark */
+  /* Palette 2: Sunset Rose (Dark) */
   --bg-canvas: #140b0e;
   --bg-surface: rgba(31, 17, 22, 0.86);
   --bg-surface-solid: #1f1116;

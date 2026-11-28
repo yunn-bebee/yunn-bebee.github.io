@@ -15,22 +15,25 @@ const GROUP_ORDER: SkillGroup[] = ['Frontend', 'Backend', 'Cloud & Tools'];
 
 const GROUP_META: Record<
   SkillGroup,
-  { icon: typeof Code2; accentClass: string; subtitle: string }
+  { icon: typeof Code2; iconBg: string; dotColor: string; subtitle: string }
 > = {
   Frontend: {
     icon: Code2,
-    accentClass: 'bg-purple-500/10 text-purple-600 dark:text-purple-300',
-    subtitle: 'Interfaces, state, and responsive styling',
+    iconBg: 'bg-purple-500/12 text-purple-600 dark:text-purple-300',
+    dotColor: 'bg-purple-500',
+    subtitle: 'Interfaces, state architecture, and responsive CSS',
   },
   Backend: {
     icon: Server,
-    accentClass: 'bg-pink-500/10 text-pink-600 dark:text-pink-300',
-    subtitle: 'APIs, server logic, and relational data',
+    iconBg: 'bg-pink-500/12 text-pink-600 dark:text-pink-300',
+    dotColor: 'bg-pink-500',
+    subtitle: 'APIs, server business logic, and relational data',
   },
   'Cloud & Tools': {
     icon: Cloud,
-    accentClass: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300',
-    subtitle: 'Deployment, design handoff, and mobile',
+    iconBg: 'bg-indigo-500/12 text-indigo-600 dark:text-indigo-300',
+    dotColor: 'bg-indigo-500',
+    subtitle: 'Deployment, design systems, and version control',
   },
 };
 
@@ -57,8 +60,8 @@ export function SkillsSection() {
               Skills &amp; Tools
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-3">
-              Grouped across frontend, backend, and cloud/workflow tools I use in client,
-              academic, and studio builds.
+              Core technologies I use across client systems, studio sites, and university
+              software projects.
             </p>
           </div>
 
@@ -101,8 +104,8 @@ export function SkillsSection() {
           <div
             className={`grid gap-6 ${
               visibleGroups.length === 1
-                ? 'grid-cols-1 max-w-xl mx-auto'
-                : 'grid-cols-1 md:grid-cols-3'
+                ? 'grid-cols-1 max-w-2xl mx-auto'
+                : 'grid-cols-1 lg:grid-cols-3'
             }`}
           >
             {visibleGroups.map((groupName, groupIdx) => {
@@ -120,42 +123,53 @@ export function SkillsSection() {
                     delay: groupIdx * 0.06,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  whileHover={{ y: -4 }}
-                  className="glass-card rounded-3xl border border-[var(--border-subtle)] p-6 transition-colors hover:border-[var(--border-strong)]"
+                  className="glass-card rounded-3xl border border-[var(--border-subtle)] p-6 sm:p-7 flex flex-col justify-between gap-6 transition-colors hover:border-[var(--border-strong)]"
                 >
-                  <div className="flex items-start justify-between gap-3 mb-5 pb-4 border-b border-[var(--border-subtle)]">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${meta.accentClass}`}
-                      >
-                        <Icon className="w-5 h-5" aria-hidden="true" />
+                  <div>
+                    <div className="flex items-start justify-between gap-3 mb-5 pb-4 border-b border-[var(--border-subtle)]">
+                      <div className="flex items-center gap-3.5">
+                        <div
+                          className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${meta.iconBg}`}
+                        >
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <h3 className="font-bold text-base text-[var(--text-primary)]">
+                            {groupName}
+                          </h3>
+                          <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                            {meta.subtitle}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <h3 className="font-bold text-base text-[var(--text-primary)]">
-                          {groupName}
-                        </h3>
-                        <p className="text-xs text-[var(--text-muted)]">{meta.subtitle}</p>
-                      </div>
-                    </div>
-                  </div>
 
-                  <ul className="space-y-2.5">
-                    {items.map((skill) => (
-                      <li
-                        key={skill.name}
-                        className="px-3.5 py-2.5 rounded-xl bg-[var(--bg-canvas)]/75 border border-[var(--border-subtle)] flex items-center justify-between gap-3 text-sm"
-                      >
-                        <span className="font-semibold text-[var(--text-primary)]">
-                          {skill.name}
-                        </span>
-                        {skill.note && (
-                          <span className="font-mono text-[11px] text-[var(--text-muted)]">
-                            {skill.note}
+                      <span className="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[var(--bg-surface-muted)] text-[var(--accent-primary)] shrink-0 tabular-nums">
+                        {items.length}
+                      </span>
+                    </div>
+
+                    <ul className="flex flex-wrap gap-2.5">
+                      {items.map((skill) => (
+                        <li
+                          key={skill.name}
+                          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 hover:border-[var(--accent-primary)] hover:-translate-y-0.5 transition-all text-sm"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${meta.dotColor}`}
+                          />
+                          <span className="font-semibold text-[var(--text-primary)]">
+                            {skill.name}
                           </span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
+                          {skill.note && (
+                            <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                              ({skill.note})
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </motion.div>
               );
             })}

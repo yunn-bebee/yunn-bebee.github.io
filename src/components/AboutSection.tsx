@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Globe2, GraduationCap, MapPin, Sparkles } from 'lucide-react';
 import { ABOUT_CONFIG_JSON, PROFILE } from '../data/portfolioData';
 
 export function AboutSection() {
@@ -37,21 +37,23 @@ export function AboutSection() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left: Retro Terminal / JSON Config Block */}
-            <div className="lg:col-span-5">
-              <div className="relative">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            {/* Left: Syntax-Highlighted Dark Code Card */}
+            <div className="lg:col-span-5 flex flex-col">
+              <div className="relative flex-1 flex flex-col">
                 <div
                   aria-hidden="true"
                   className="absolute -inset-2 rounded-3xl blur-xl opacity-25 brand-gradient"
                 />
-                <div className="relative glass-card rounded-3xl border border-[var(--border-subtle)] overflow-hidden">
-                  <div className="px-5 py-3.5 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-mono text-xs text-[var(--accent-primary)] font-semibold">
-                        &gt;_
+                <div className="relative flex-1 flex flex-col rounded-3xl border border-purple-500/25 bg-[#150f24] text-slate-100 shadow-2xl overflow-hidden">
+                  <div className="px-5 py-3.5 bg-[#1d1532] border-b border-white/10 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span aria-hidden="true" className="inline-flex items-center gap-1.5 shrink-0">
+                        <span className="w-2.5 h-2.5 rounded-full bg-rose-400/90" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400/90" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/90" />
                       </span>
-                      <span className="font-mono text-xs text-[var(--text-secondary)] truncate">
+                      <span className="font-mono text-xs text-purple-200/85 truncate">
                         profile.config.json
                       </span>
                     </div>
@@ -59,11 +61,11 @@ export function AboutSection() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border border-[var(--border-subtle)] bg-[var(--bg-surface-solid)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors shrink-0"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border border-white/15 bg-white/5 text-purple-100 hover:bg-white/10 transition-colors shrink-0"
                     >
                       {copied ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+                          <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
                           <span>Copied</span>
                         </>
                       ) : (
@@ -75,60 +77,145 @@ export function AboutSection() {
                     </button>
                   </div>
 
-                  <pre className="p-5 sm:p-6 overflow-x-auto font-mono text-xs leading-relaxed text-[var(--text-primary)]">
-                    <code>{JSON.stringify(ABOUT_CONFIG_JSON, null, 2)}</code>
-                  </pre>
+                  {/* Syntax-colored JSON representation */}
+                  <div className="p-5 sm:p-6 font-mono text-xs leading-6 overflow-x-auto flex-1">
+                    <div className="text-slate-400">{'{'}</div>
+                    <div className="pl-4">
+                      <span className="text-pink-300">"developer"</span>
+                      <span className="text-slate-400">: </span>
+                      <span className="text-emerald-300">"{ABOUT_CONFIG_JSON.developer}"</span>
+                      <span className="text-slate-400">,</span>
+                    </div>
+                    <div className="pl-4">
+                      <span className="text-pink-300">"nickname"</span>
+                      <span className="text-slate-400">: </span>
+                      <span className="text-emerald-300">"{ABOUT_CONFIG_JSON.nickname}"</span>
+                      <span className="text-slate-400">,</span>
+                    </div>
+                    <div className="pl-4">
+                      <span className="text-pink-300">"location"</span>
+                      <span className="text-slate-400">: </span>
+                      <span className="text-emerald-300">"{ABOUT_CONFIG_JSON.location}"</span>
+                      <span className="text-slate-400">,</span>
+                    </div>
+                    <div className="pl-4">
+                      <span className="text-pink-300">"studio"</span>
+                      <span className="text-slate-400">: </span>
+                      <span className="text-emerald-300">"{ABOUT_CONFIG_JSON.studio}"</span>
+                      <span className="text-slate-400">,</span>
+                    </div>
+                    <div className="pl-4">
+                      <span className="text-pink-300">"english"</span>
+                      <span className="text-slate-400">: </span>
+                      <span className="text-emerald-300">"{ABOUT_CONFIG_JSON.english}"</span>
+                      <span className="text-slate-400">,</span>
+                    </div>
+                    <div className="pl-4">
+                      <span className="text-pink-300">"focus"</span>
+                      <span className="text-slate-400">: [</span>
+                      <span className="text-amber-200">
+                        {ABOUT_CONFIG_JSON.focus.map((item) => `"${item}"`).join(', ')}
+                      </span>
+                      <span className="text-slate-400">],</span>
+                    </div>
+                    <div className="pl-4">
+                      <span className="text-pink-300">"seeking"</span>
+                      <span className="text-slate-400">: </span>
+                      <span className="text-emerald-300">"{ABOUT_CONFIG_JSON.seeking}"</span>
+                    </div>
+                    <div className="text-slate-400">{'}'}</div>
+                  </div>
 
-                  <div className="px-5 py-3.5 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs text-[var(--text-muted)]">
-                    <span>Yangon, Myanmar</span>
-                    <span className="font-mono text-[var(--accent-primary)] font-medium">
-                      Remote-ready
+                  <div className="px-5 py-3.5 bg-[#1d1532] border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-pink-300" aria-hidden="true" />
+                      <span>{PROFILE.location}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-2 font-mono text-emerald-300 font-medium">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                      <span>Remote-ready</span>
                     </span>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right: Editorial Narrative */}
-            <div className="lg:col-span-7 space-y-5">
-              <p
-                className="text-2xl font-bold text-[var(--text-primary)] font-serif italic leading-snug"
-                style={{ textWrap: 'balance' }}
-              >
-                “Connecting clean system logic with expressive, responsive interfaces.”
-              </p>
-
-              <p className="text-[var(--text-secondary)] leading-relaxed">
-                I’m Yunn Thu Thu—known as Bebee—a React and TypeScript developer based in
-                Yangon, Myanmar, who also builds full-stack web applications with Laravel
-                and PHP.
-              </p>
-
-              <p className="text-[var(--text-secondary)] leading-relaxed">
-                I graduated with First Class Honours in Computing from the University of
-                Greenwich in 2025 and am currently pursuing my MSc in Computer Science at
-                the University of Wolverhampton (expected September 2027). Alongside my
-                studies, I run{' '}
-                <a
-                  href={PROFILE.arbitraUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[var(--accent-primary)] underline underline-offset-4"
+            {/* Right: Editorial Narrative + Structured Highlights */}
+            <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+              <div className="glass-card rounded-3xl border border-[var(--border-subtle)] p-7 sm:p-8 space-y-4">
+                <p
+                  className="text-2xl sm:text-[1.65rem] font-bold text-[var(--text-primary)] font-serif italic leading-snug"
+                  style={{ textWrap: 'balance' }}
                 >
-                  Arbitra
-                </a>
-                , a small software studio where I built a library management system now in
-                real-world client use.
-              </p>
-
-              <div className="glass-card rounded-2xl border border-[var(--border-subtle)] p-6">
-                <h3 className="font-bold text-base text-[var(--text-primary)] mb-1.5">
-                  What I’m looking for next
-                </h3>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {PROFILE.availability} (C1 English via EF SET), and I am particularly
-                  interested in building practical, human-centered products with AI tools.
+                  “Connecting clean system logic with expressive, responsive interfaces.”
                 </p>
+
+                <p className="text-[var(--text-secondary)] leading-relaxed">
+                  I’m Yunn Thu Thu (Bebee), a React and TypeScript developer based in Yangon,
+                  Myanmar, who also builds full-stack web applications with Laravel and PHP.
+                </p>
+
+                <p className="text-[var(--text-secondary)] leading-relaxed">
+                  I graduated with First Class Honours in Computing from the University of
+                  Greenwich in 2025 and am pursuing my MSc in Computer Science at the
+                  University of Wolverhampton (expected September 2027). Alongside my studies,
+                  I founded{' '}
+                  <a
+                    href={PROFILE.arbitraUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[var(--accent-primary)] underline underline-offset-4"
+                  >
+                    Arbitra
+                  </a>
+                  , a small software studio where I built a library management system now in
+                  active client use.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="glass-card rounded-2xl border border-[var(--border-subtle)] p-5">
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-soft-text)] flex items-center justify-center shrink-0">
+                      <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-bold text-sm text-[var(--text-primary)]">
+                      Academic Track
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                    First Class BSc (Hons) Computing (2025), now progressing through MSc
+                    Computer Science (Sept 2027).
+                  </p>
+                </div>
+
+                <div className="glass-card rounded-2xl border border-[var(--border-subtle)] p-5">
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-[var(--accent-soft)] text-[var(--accent-soft-text)] flex items-center justify-center shrink-0">
+                      <Globe2 className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-bold text-sm text-[var(--text-primary)]">
+                      Next Role &amp; Focus
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                    {PROFILE.availability} ({PROFILE.englishLevel}), with a strong interest in
+                    building practical apps with AI tools.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span className="inline-flex items-center gap-2 font-medium text-[var(--text-secondary)]">
+                  <Sparkles className="w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" />
+                  <span>Looking for remote, English-speaking teams</span>
+                </span>
+                <a
+                  href="#contact"
+                  className="font-semibold text-[var(--accent-primary)] hover:underline underline-offset-4"
+                >
+                  Start a conversation
+                </a>
               </div>
             </div>
           </div>
